@@ -775,7 +775,7 @@
             ; let
               (raw (.getItem js/localStorage (:storage-key config/site)))
               when (some? raw)
-                dispatch! :hydrate-storage $ extract-cirru-edn $ js/JSON.parse raw
+                dispatch! :hydrate-storage $ calcit.js/extract-cirru-edn $ js/JSON.parse raw
             println "|App started."
             println "|@@@@@@@@@@@@@@@@\n@\n@  Well, code is not minified on purpose~\n@\n@   although it's still bundled with Vite.\n@\n@@@@@@@@@@@@@@@@"
           :examples $ []
