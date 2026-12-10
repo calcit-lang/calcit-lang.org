@@ -196,11 +196,21 @@
                   button $ {} (:inner-text "|Agents 指南")
                     :class-name $ str-spaced css/button style-promo-button style-main-button
                     :on-click $ fn (e d!)
+                      hint-fn $ Fn respo.schema/RespoEvent
+                        Fn app.schema/Op (-> Unit) (:features :io :state)
+                        -> Unit
+                        :features :js-ffi
                       open-window! |https://repo.calcit-lang.org/calcit/docs/CalcitAgent.md |_blank
                       , &unit
                   button $ {} (:inner-text |Guidebook)
                     :class-name $ str-spaced css/button style-promo-button
-                    :on-click $ fn (e d!) (open-window! |https://repo.calcit-lang.org/guidebook/ |_blank) &unit
+                    :on-click $ fn (e d!)
+                      hint-fn $ Fn respo.schema/RespoEvent
+                        Fn app.schema/Op (-> Unit) (:features :io :state)
+                        -> Unit
+                        :features :js-ffi
+                      open-window! |https://repo.calcit-lang.org/guidebook/ |_blank
+                      , &unit
                   a $ {} (:inner-text "|GitHub →") (:href |https://github.com/calcit-lang/calcit/) (:target |_blank) (:class-name style-nav-link)
                 space-y 24
                 div
