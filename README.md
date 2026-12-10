@@ -1,6 +1,6 @@
 ## Calcit 官网
 
-本项目使用 Calcit / JS 运行时 0.61.0、Reel 0.11.18、Respo 0.20.7、UI 0.16.12 和 Markdown 0.9.15。升级后重新严格安装、编译前端并刷新页面。 首页指南按钮已补全事件类型；完整 0.62 迁移仍需等待旧 Respo 依赖适配。
+本项目使用 Calcit / JS 运行时 0.61.0、Reel 0.11.18、Respo 0.20.7、UI 0.16.12 和 Markdown 0.9.17。升级后重新严格安装、编译前端并刷新页面。 首页指南按钮已补全事件类型；完整 0.62 迁移仍需等待旧 Respo 依赖适配。
 
 Respo 的派发槽绑定具名 `Op`。Reel 面板和快捷键使用独立的 `Control` 回调，两条路径在 `ResolvedOp` union 中汇合。状态游标仅接受 Tag、字符串和数字。
 
@@ -62,7 +62,7 @@ yarn dev
 
 `yarn test` 执行两篇正文的 Cirru 示例、生成 JavaScript、运行原 5 项状态树/完整正文渲染/四个标签真实回调测试。开发时可另开终端运行 `calcit js -w`。CLI 必须来自项目固定的正式版本，不能仅凭本地 main 二进制打印相同版本号就视为已配对；不使用兼容开关绕过门禁。
 
-正式模块为 Markdown 0.9.15、Reel 0.11.18、UI 0.16.12、Respo 0.20.7、JS FFI 0.2.34，传递 Router 为 0.12.24。新解析 npm 包至少发布60分钟，无单包例外，原锁文件按 immutable 安装。
+正式模块为 Markdown 0.9.17、Reel 0.11.18、UI 0.16.12、Respo 0.20.7、JS FFI 0.2.34，传递 Router 为 0.12.24。新解析 npm 包至少发布60分钟，无单包例外，原锁文件按 immutable 安装。
 
 此前迁移中官方 formatter 转换了 7 处旧类型形式；TabsOptions 改为当前构造，原参数/默认值和标签回调不变。删除失效且被核心同名函数遮蔽的 Reel generate-id! 导入。条件子节点用列表展开表达空集合，不新增空元素或 nil/类型强转。仅维护 calcit.cirru/deps.cirru，生成目录不提交；原类型门禁、零 unsafe 和原测试保留，不增加检查脚本或质量预算。
 
