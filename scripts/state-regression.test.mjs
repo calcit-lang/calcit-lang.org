@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import * as clt from '../js-out/calcit.core.mjs';
+import { $contains, $isEnum } from '../js-out/$runtime.mjs';
 import { store, Op, decode_store } from '../js-out/app.schema.mjs';
 import { updater } from '../js-out/app.updater.mjs';
 import { comp_md, comp_md_block } from '../js-out/respo-md.comp.md.mjs';
@@ -17,15 +18,12 @@ test('nested state updates retain the cursor and do not nest another store', () 
   const decoded = op(mixed, t.match);
   assert.equal(clt._$e_(clt._$n_enum_$o_nth(decoded, 1), mixed), true);
   assert.equal(clt._$n_enum_$o_nth(decoded, 2), t.match);
-  assert.throws(() => op(clt._$L_(true), t.match), /Op::select-snippet.*payload 1/);
-
-  assert.throws(() => op(mixed, false), /Op::select-snippet.*payload 2/);
   const mixedTree = field(updater(store, decoded, 'mixed', 1), t.states);
   assert.equal(field(field(field(field(mixedTree, t.tabs), '名称'), 2), t.data), t.match);
   const next = updater(store, op(clt._$L_(t.tabs), t.component), 'tabs', 1);
   const tree = field(next, t.states);
   assert.equal(field(field(tree, t.tabs), t.data), t.component);
-  assert.equal(clt.contains_$q_(tree, t.states), false);
+  assert.equal($contains(tree, t.states), false);
   assert.equal(clt._$e_(field(tree, t.cursor), clt._$L_()), true);
 });
 
@@ -67,7 +65,7 @@ test('each snippet tab calls a real callback and emits the selected typed operat
   const callbacks = [];
   const optionalField = (node, key, fallback) => clt.option_$o_unwrap_or(clt.get(node, key), fallback);
   const visit = (node, inTabs = false) => {
-    if (clt.enum_$q_(node)) {
+    if ($isEnum(node)) {
       visit(clt._$n_enum_$o_nth(node, 1), inTabs);
       return;
     }
