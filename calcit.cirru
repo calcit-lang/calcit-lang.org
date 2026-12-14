@@ -235,10 +235,10 @@
               :link title sub-title url
               div ({})
                 a $ {} (:href url) (:inner-text title) (:target |_blank) (:class-name style-display-link)
-                , & $ if (not= sub-title |)
-                  [] (space-x 8)
-                    <> sub-title $ str-spaced css/font-fancy style-sub-title
-                  []
+                if (not= sub-title |) (space-x 8) nil
+                if (not= sub-title |)
+                  <> sub-title $ str-spaced css/font-fancy style-sub-title
+                  , nil
           :examples $ []
           :schema $ quote $ Fn app.schema/DocLink (-> respo.schema/Component)
         'comp-nav $ %{} 'CodeEntry (:doc |)
@@ -310,10 +310,20 @@
                 add-link "|Play snippets" |https://repo.calcit-lang.org/calcit-wasm-play/
                 button $ {} (:inner-text |Guidebook)
                   :class-name $ str-spaced css/button style-promo-button
-                  :on-click $ fn (e d!) (open-window! |https://repo.calcit-lang.org/guidebook/ |_blank) &unit
+                  :on-click $ fn (e d!)
+                    hint-fn $ Fn respo.schema/RespoEvent
+                      Fn app.schema/Op (-> Unit) (:features :io :state)
+                      -> Unit
+                      :features :js-ffi
+                    open-window! |https://repo.calcit-lang.org/guidebook/ |_blank
+                    , &unit
                 button $ {} (:inner-text "|Agents Guide")
                   :class-name $ str-spaced css/button style-promo-button style-main-button
                   :on-click $ fn (e d!)
+                    hint-fn $ Fn respo.schema/RespoEvent
+                      Fn app.schema/Op (-> Unit) (:features :io :state)
+                      -> Unit
+                      :features :js-ffi
                     open-window! |https://repo.calcit-lang.org/calcit/docs/CalcitAgent.md |_blank
                     , &unit
           :examples $ []
@@ -810,8 +820,10 @@
               do (remove-watch! *reel :changes) (clear-cache!)
                 add-watch! *reel :changes $ fn (reel prev) (render-app!)
                 reset! *reel $ typed/refresh updater @*reel schema/store
-                hud! |ok~ |Ok
-              hud! |error build-errors
+                (js-cast hud! (Fn String String (-> Unit) (:features :js-ffi)))
+                  , |ok~ |Ok
+              (js-cast hud! (Fn String JsObject (-> Unit) (:features :js-ffi)))
+                , |error build-errors
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
@@ -909,17 +921,25 @@
           :schema $ quote StructDef
         'decode-store $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn decode-store (data)
-            if
-              or (map? data) (struct? data)
-              match (get data :states)
-                (:some states)
-                  match
-                    try-decode-map-as states $ Map CursorKey SnippetStateNode
-                    (:ok tree)
-                      Some $ Store :states tree
-                    (:err _) None
+            let
+                fields-opt $ match (try-struct->map data)
+                  (:some m) (Some m)
+                  (:none)
+                    match
+                      try-decode-map-as data $ Map Tag Dynamic
+                      (:ok m) (Some m)
+                      (:err _) None
+              match fields-opt
+                (:some fields)
+                  match (get fields :states)
+                    (:some states)
+                      match
+                        try-decode-map-as states $ Map CursorKey SnippetStateNode
+                        (:ok tree)
+                          Some $ Store :states tree
+                        (:err _) None
+                    (:none) None
                 (:none) None
-              , None
           :examples $ []
           :schema $ quote $ Fn Input
             -> $ Option Store
