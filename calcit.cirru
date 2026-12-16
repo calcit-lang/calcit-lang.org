@@ -117,9 +117,9 @@
                   comp-ecosystem
                   comp-deep-read
                   comp-footer
-                , & $ if dev?
-                  [] $ comp-typed-reel (>> states :reel) reel ({}) on-control
-                  []
+                if dev?
+                  Some $ comp-typed-reel (>> states :reel) reel ({}) on-control
+                  , None
           :examples $ []
           :schema $ quote $ Fn (reel.typed/State app.schema/Op app.schema/Store)
             Fn reel.typed/Control (-> Unit) (:features :io :state)
@@ -455,7 +455,7 @@
           :schema $ quote String
         'inline-content! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro inline-content! (path)
-            read-file $ str path
+            quasiquote $ include-text $ ~ path
           :examples $ []
           :schema $ quote $ Macro (Expr String)
             -> $ Expr String
