@@ -235,10 +235,12 @@
               :link title sub-title url
               div ({})
                 a $ {} (:href url) (:inner-text title) (:target |_blank) (:class-name style-display-link)
-                if (not= sub-title |) (space-x 8) nil
                 if (not= sub-title |)
-                  <> sub-title $ str-spaced css/font-fancy style-sub-title
-                  , nil
+                  Some $ space-x 8
+                  , None
+                if (not= sub-title |)
+                  Some $ <> sub-title $ str-spaced css/font-fancy style-sub-title
+                  , None
           :examples $ []
           :schema $ quote $ Fn app.schema/DocLink (-> respo.schema/Component)
         'comp-nav $ %{} 'CodeEntry (:doc |)
