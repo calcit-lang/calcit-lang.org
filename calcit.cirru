@@ -196,7 +196,7 @@
                   button $ {} (:inner-text "|Agents 指南")
                     :class-name $ str-spaced css/button style-promo-button style-main-button
                     :on-click $ fn (e d!)
-                      hint-fn $ Fn respo.schema/RespoEvent
+                      fn-type $ Fn respo.schema/RespoEvent
                         Fn app.schema/Op (-> Unit) (:features :io :state)
                         -> Unit
                         :features :js-ffi
@@ -205,7 +205,7 @@
                   button $ {} (:inner-text |Guidebook)
                     :class-name $ str-spaced css/button style-promo-button
                     :on-click $ fn (e d!)
-                      hint-fn $ Fn respo.schema/RespoEvent
+                      fn-type $ Fn respo.schema/RespoEvent
                         Fn app.schema/Op (-> Unit) (:features :io :state)
                         -> Unit
                         :features :js-ffi
@@ -313,7 +313,7 @@
                 button $ {} (:inner-text |Guidebook)
                   :class-name $ str-spaced css/button style-promo-button
                   :on-click $ fn (e d!)
-                    hint-fn $ Fn respo.schema/RespoEvent
+                    fn-type $ Fn respo.schema/RespoEvent
                       Fn app.schema/Op (-> Unit) (:features :io :state)
                       -> Unit
                       :features :js-ffi
@@ -322,7 +322,7 @@
                 button $ {} (:inner-text "|Agents Guide")
                   :class-name $ str-spaced css/button style-promo-button style-main-button
                   :on-click $ fn (e d!)
-                    hint-fn $ Fn respo.schema/RespoEvent
+                    fn-type $ Fn respo.schema/RespoEvent
                       Fn app.schema/Op (-> Unit) (:features :io :state)
                       -> Unit
                       :features :js-ffi
@@ -352,7 +352,7 @@
                   Map Tag respo-ui.schema/InlineStyleValue
                 [] (ui-schema/TabRoute :tab :match "|Pattern matching") (ui-schema/TabRoute :tab :component |Component) (ui-schema/TabRoute :tab :persistent-data "|Persistent data") (ui-schema/TabRoute :tab :pipeline "|Pipeline macro")
                 fn (info d!)
-                  hint-fn $ Fn (ui-schema/TabRoute Tag)
+                  fn-type $ Fn (ui-schema/TabRoute Tag)
                     Fn app.schema/Op $ -> Unit
                     -> Unit
                   match info $
@@ -777,7 +777,7 @@
           :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :state)
         'dispatch-resolved! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dispatch-resolved! (op)
-            hint-fn $ Fn schema/ResolvedOp (-> Unit) (:features :js-ffi)
+            fn-type $ Fn schema/ResolvedOp (-> Unit) (:features :js-ffi)
             reset! *reel $ match op
               (reel.typed/Control control) (typed/apply-control updater @*reel control)
               (app.schema/Op action)
@@ -901,7 +901,7 @@
                   decode-map-as ([] true) (List app.schema/CursorKey)
                   , false
                 fn (message)
-                  hint-fn $ Fn String $ -> Bool
+                  fn-type $ Fn String $ -> Bool
                   includes? message |CursorKey
             :tags $ #{} :unit
         'ResolvedOp $ %{} 'CodeEntry (:doc |)
