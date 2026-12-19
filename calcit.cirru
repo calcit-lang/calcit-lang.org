@@ -421,7 +421,7 @@
               div
                 {} $ :class-name style-two-col
                 div ({})
-                  comp-terminal "|defn add-one (n)\n  hint-fn $ Fn Number (-> Number)\n  + n 1\n\ndefn main! ()\n  println $ add-one |hello"
+                  comp-terminal "|defn add-one (n)\n  fn-type $ Fn Number (-> Number)\n  + n 1\n\ndefn main! ()\n  println $ add-one |hello"
                   space-y 12
                   comp-terminal "|$ calcit --check-only\n[W_FN_ARG_TYPE_MISMATCH] Function `app.main/add-one`\n  arg 1 expects type `:number`, but got `:string`\n  Expression: `app.main/add-one |hello`\n  @app.main/main! @3.1"
                 div ({}) (comp-step |A "|名义 Struct / Enum" "|领域数据有明确字段与变体, match 做穷尽检查。") (comp-step |B "|Option / Result" "|缺失与失败留在容器里, 用方法组合, 不靠 nil 传播。") (comp-step |C "|Dynamic 只在边界" "|JS FFI 与外部数据显式声明为开放值, 用解码器验证后再使用。") (comp-step |D "|诊断带证据" "|错误码、期望类型、实际类型和 AST 路径都在输出里, Agent 按证据修复。")
