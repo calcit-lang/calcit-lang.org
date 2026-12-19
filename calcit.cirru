@@ -768,25 +768,20 @@
           :examples $ []
           :schema $ quote $ Ref (typed/State schema/Op schema/Store)
         'dispatch-control! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn dispatch-control! (action) (dispatch-resolved! action)
-          :examples $ []
-          :schema $ quote $ Fn typed/Control (-> Unit) (:features :io :state)
-        'dispatch-op! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn dispatch-op! (op) (dispatch-resolved! op)
-          :examples $ []
-          :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :state)
-        'dispatch-resolved! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn dispatch-resolved! (op)
-            fn-type $ Fn schema/ResolvedOp (-> Unit) (:features :js-ffi)
-            reset! *reel $ match op
-              (reel.typed/Control control) (typed/apply-control updater @*reel control)
-              (app.schema/Op action)
-                typed/record-op updater @*reel action (generate-id!)
-                  :timestamp $ shared/date-now-snapshot
+          :code $ quote $ defn dispatch-control! (control)
+            reset! *reel $ typed/apply-control updater @*reel control
             render-app!
             , &unit
           :examples $ []
-          :schema $ quote $ Fn schema/ResolvedOp (-> Unit) (:features :io :js-ffi :state)
+          :schema $ quote $ Fn typed/Control (-> Unit) (:features :io :state)
+        'dispatch-op! $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn dispatch-op! (action)
+            reset! *reel $ typed/record-op updater @*reel action (generate-id!)
+              :timestamp $ shared/date-now-snapshot
+            render-app!
+            , &unit
+          :examples $ []
+          :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :state)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
             println "|Running mode:" $ if config/dev? |dev |release
@@ -904,10 +899,6 @@
                   fn-type $ Fn String $ -> Bool
                   includes? message |CursorKey
             :tags $ #{} :unit
-        'ResolvedOp $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defunion ResolvedOp Op reel.typed/Control
-          :examples $ []
-          :schema $ quote UnionDef
         'SiteConfig $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defstruct SiteConfig (:dev-ui String) (:release-ui String) (:cdn-url String) (:title String) (:icon String) (:storage-key String)
           :examples $ []

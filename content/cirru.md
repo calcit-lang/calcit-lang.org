@@ -31,7 +31,7 @@ calcit test <namespace/definition> --require-match
 
 连续编辑用 `cursor`；同一 Snapshot 的写入必须串行，多步原子修改用 `edit transaction` 和 `--expect-revision`。不要把 preview、cursor 标记或生成 JS 写回源码，也不要修改依赖缓存。
 
-升级项目先审阅 `calcit fix --preset surface-latest-v2 --format edn` 的建议，再按同一 scope 和 revision 应用；不能把猜测的类型、默认值或 `unsafe-coerce` 当作自动修复。函数和 `let` body 可以直接顺序包含多个表达式，返回最后一项，不需要为了类型推断额外包 `do`。
+升级项目先审阅 `calcit fix --workflow strict --verify` 或 `calcit fix --preset surface-latest-v2 --format edn` 的建议，再按同一 scope 和 revision 应用；不能把猜测的类型、默认值或 `unsafe-coerce` 当作自动修复。函数和 `let` body 可以直接顺序包含多个表达式，返回最后一项，不需要为了类型推断额外包 `do`。
 
 模块/API 文档也能从 CLI 查询，减少搬运过期文档：
 
