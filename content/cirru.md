@@ -17,28 +17,32 @@ calcit docs agents --contract
 ```bash
 calcit query ns
 calcit query defs <namespace>
+calcit query def <ns/def1> <ns/def2>
+calcit query schema <ns/def1> <ns/def2>
 calcit query context <namespace/definition> --format edn
-calcit query search '<leaf>' --source project --filter '<namespace/definition>' --exact
-calcit tree show <namespace/definition> --path '<path>'
+calcit query type-at <namespace/definition> --all-bindings
+calcit query search '<leaf>' --source project --ns '<namespace>' --exact
+calcit tree show <namespace/definition> --path '<path>' --expanded
 calcit tree replace <namespace/definition> --path '<path>' --input-format cirru --code 'quote <node>'
-calcit --check-only
+calcit --check-only --include-schemas
 calcit test <namespace/definition> --require-match
 ```
 
-只有定义确实包含 `:tests` 时才能用最后一条作为测试证明；空选择不应算成功。JS 项目还需 `calcit js`、打包与宿主测试。文档和示例同样需要验证，不应只看生成目录是否存在。
+其中 `query def` 和 `query schema` 支持单次批量查询多个定义；`query type-at --all-bindings` 一次性输出定义内全部参数、局部绑定与返回值的静态类型；`tree show --expanded` 同时展示源树和宏展开结果；`--check-only --include-schemas` 会在诊断中附带相关定义的签名 schema。只有定义确实包含 `:tests` 时才能用最后一条作为测试证明；空选择不应算成功。JS 项目还需 `calcit js`、打包与宿主测试。文档和示例同样需要验证，不应只看生成目录是否存在。
 
 人类输出用 Markdown 区分代码与说明；需要自动分支时，优先显式使用 `--format edn` 保留 Tag、Symbol 等数据语义，只有 JSON-only 工具才选 `--format json`。格式支持以子命令 `--help` 为准。
 
-连续编辑用 `cursor`；同一 Snapshot 的写入必须串行，多步原子修改用 `edit transaction` 和 `--expect-revision`。不要把 preview、cursor 标记或生成 JS 写回源码，也不要修改依赖缓存。
+连续编辑用 `cursor`；同一 Snapshot 的写入必须串行，多步原子修改用 `edit apply`（或 `edit transaction`）配合 `--expect-revision` 与 `--dry-run`。不要把 preview、cursor 标记或生成 JS 写回源码，也不要修改依赖缓存。
 
 升级项目先审阅 `calcit fix --workflow strict --verify` 或 `calcit fix --preset surface-latest-v2 --format edn` 的建议，再按同一 scope 和 revision 应用；不能把猜测的类型、默认值或 `unsafe-coerce` 当作自动修复。函数和 `let` body 可以直接顺序包含多个表达式，返回最后一项，不需要为了类型推断额外包 `do`。
 
-模块/API 文档也能从 CLI 查询，减少搬运过期文档：
+诊断速查与模块/API 文档也能从 CLI 直接查询，减少搬运过期文档：
 
 ```bash
-calcit docs search 'typed dispatch' --module respo.calcit
+calcit docs error E_CALL_ARGUMENT_UNPROVEN
+calcit docs search 'typed dispatch' --all
 calcit docs remote-libs readme respo.calcit --file docs/Respo-Agent.md --full
-calcit query type String --format edn
+calcit query type Option --compact --filter flatten
 ```
 
 更完整的规范见 [Calcit Agent 指南](https://repo.calcit-lang.org/calcit/docs/CalcitAgent.md)。
