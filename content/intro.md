@@ -4,16 +4,16 @@ Calcit 是以结构化源码为基础的类型化函数式语言，主要用于 
 
 ## 安装与运行
 
-本网站示例以 Calcit **0.69.1** 和 `@calcit/procs` **0.69.1** 验证；升级前请查看 [发布说明](https://github.com/calcit-lang/calcit/releases)。开发分支可能包含尚未发布的 API 或更严格的规则；升级应用时应同时审阅编译器、运行时和模块版本。
+本网站示例以 Calcit **0.69.5** 和 `@calcit/procs` **0.69.5** 验证；升级前请查看 [发布说明](https://github.com/calcit-lang/calcit/releases)。开发分支可能包含尚未发布的 API 或更严格的规则；升级应用时应同时审阅编译器、运行时和模块版本。
 
 ```bash
-cargo install calcit --version 0.69.1 --locked
+cargo install calcit --version 0.69.5 --locked
 cargo install calcit-caps --version 0.1.2 --locked
 ```
 
 资源不足的 Linux 机器可优先使用 [GitHub Releases](https://github.com/calcit-lang/calcit/releases) 的预编译文件，包括 Ubuntu 22.04 的无 WASM 版本；选择匹配系统与架构的文件，不需要本机编译完整工具链。
 
-已有项目应先安装与其 `deps.cirru` 中声明版本一致的 Calcit 和 `@calcit/procs`；本网站使用的 0.69.1 不会自动替代项目的版本要求。在项目目录中安装依赖，再检查或构建：
+已有项目应先安装与其 `deps.cirru` 中声明版本一致的 Calcit 和 `@calcit/procs`；本网站使用的 0.69.5 不会自动替代项目的版本要求。在项目目录中安装依赖，再检查或构建：
 
 ```bash
 caps --strict --ci
@@ -36,7 +36,7 @@ let
   println total
 ```
 
-缺失和失败保留在容器中，通过方法组合，而不是在每一步无条件 unwrap：
+缺失和失败保留在容器中，通过方法组合，而不是在每一步无条件 unwrap；嵌套的 `Option` 和 `Result` 可以直接用 `.flatten` 展平：
 
 ```cirru
 let
@@ -44,7 +44,29 @@ let
   assert= (Option :some 20) $ values.get 1
   assert= (Option :none) $ values.get 2
   assert= 0 $ (values.get 2).unwrap-or 0
+  assert= (Option :some 20) $ (Option :some (Option :some 20)).flatten
   assert= true $ (parse-float |not-a-number).err?
+```
+
+核心集合和字符串方法覆盖常见的数据转换与集合关系，无需手写样板循环：
+
+- `List`：`.chunks`、`.zip`、`.unzip`、`.enumerate`、`.find-map`、`.partition`、`.frequencies`、`.distinct`、`.take-while`、`.drop-while`
+- `Map`：`.map-values`、`.filter-values`、`.merge-with`、`.filter-keys`、`.map-keys`、`.pick`、`.omit`
+- `Set`：`.subset?`、`.superset?`、`.disjoint?`、`.symmetric-difference`
+- `String`：`.repeat`、`.split-once`；`Option` / `Result`：`.flatten`
+
+```cirru
+let
+    xs $ [] 1 2 2 3 4
+    m $ {} (:a 1) (:b 2) (:c 3)
+    s1 $ #{} 1 2
+    s2 $ #{} 2 3
+  assert= ([] 1 2 3 4) (.distinct xs)
+  assert= ([] ([] 1 2) ([] 3 4)) $ .chunks ([] 1 2 3 4) 2
+  assert= ({} (:a 10) (:b 20)) $ -> m (.pick ([] :a :b)) (.map-values (fn (v) (* v 10)))
+  assert= (#{} 1 3) $ s1.symmetric-difference s2
+  assert= |abab $ .repeat |ab 2
+  assert= (Option :some ([] |k |v=1)) $ .split-once |k=v=1 |=
 ```
 
 如果一个值只可能来自几种已知类型，可用 `defunion` 声明成员，例如 `defunion CssValue Number String`。内置的 `CirruNode` 也是联合类型，由字符串叶子和递归列表组成。`match` 的分支可以直接使用各成员的具体类型。
