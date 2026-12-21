@@ -886,18 +886,16 @@
           :schema $ quote EnumDef
           :tests $ [] $ %{} 'TestEntry (:name |checked-state-cursor)
             :code $ quote $ let
-                cursor $ [] :tabs "|名称" 2
-              assert= (Op :select-snippet cursor :match)
-                Op :select-snippet
-                  decode-map-as cursor $ List app.schema/CursorKey
-                  , :match
-              assert |reject-bool-cursor $ try
-                do
-                  decode-map-as ([] true) (List app.schema/CursorKey)
-                  , false
-                fn (message)
-                  fn-type $ Fn String $ -> Bool
-                  includes? message |CursorKey
+                raw-cursor $ [] :tabs "|名称" 2
+                cursor $ decode-map-as raw-cursor $ List app.schema/CursorKey
+                op $ Op :select-snippet cursor :match
+              assert= (Result :ok cursor)
+                try-decode-map-as raw-cursor $ List app.schema/CursorKey
+              assert= (Op :select-snippet cursor :match) op
+              assert |reject-bool-cursor $ match
+                try-decode-map-as ([] true) (List app.schema/CursorKey)
+                (:ok _) false
+                (:err message) (includes? message |CursorKey)
             :tags $ #{} :unit
         'SiteConfig $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defstruct SiteConfig (:dev-ui String) (:release-ui String) (:cdn-url String) (:title String) (:icon String) (:storage-key String)
