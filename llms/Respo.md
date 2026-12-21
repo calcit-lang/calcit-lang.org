@@ -1,6 +1,6 @@
 # Respo Development Guide for LLM Agents
 
-This guide summarizes the current Respo (`respo.calcit` 0.20.21+) architecture, typed APIs, and Calcit (`0.70.1`) CLI workflows for LLM agents. For the full upstream module guide, run:
+This guide summarizes the current Respo (`respo.calcit` 0.20.21+) architecture, typed APIs, and Calcit (`0.71.1`) CLI workflows for LLM agents. For the full upstream module guide, run:
 
 ```bash
 calcit docs agents --contract
@@ -29,7 +29,7 @@ calcit docs remote-libs readme respo.calcit --file docs/Respo-Agent.md --full
 
 ---
 
-## Essential Calcit CLI Commands (0.70.1)
+## Essential Calcit CLI Commands (0.71.1)
 
 ### Explore & Query
 
@@ -56,8 +56,9 @@ calcit tree show app.updater/updater --path '2,1' --depth 2
 calcit tree replace app.updater/updater --path '2,1,0' --input-format cirru --code 'quote $ fn (x) x'
 calcit tree search-replace app.updater/updater --pattern 'old-sym' --input-format cirru --code 'quote new-sym'
 
-# Definition & import operations
+# Definition, rename & import operations
 calcit edit def app.demo/greet --input-format cirru --code 'quote $ defn greet (name) (println |Hello name)'
+calcit edit rename app.schema/Op:old-variant --to new-variant --dry-run --verify
 calcit edit add-import app.demo --input-format cirru --code 'quote $ respo.core :refer $ defcomp div <>'
 calcit edit rm-def app.demo/old-fn
 
