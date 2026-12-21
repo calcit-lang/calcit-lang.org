@@ -1,6 +1,6 @@
 # Respo Development Guide for LLM Agents
 
-This guide summarizes the current Respo (`respo.calcit` 0.20.21+) architecture, typed APIs, and Calcit (`0.72.0`) CLI workflows for LLM agents. For the full upstream module guide, run:
+This guide summarizes the current Respo (`respo.calcit` 0.20.21+) architecture, typed APIs, and Calcit (`0.74.4`) CLI workflows for LLM agents. For the full upstream module guide, run:
 
 ```bash
 calcit docs agents --contract
@@ -29,7 +29,7 @@ calcit docs remote-libs readme respo.calcit --file docs/Respo-Agent.md --full
 
 ---
 
-## Essential Calcit CLI Commands (0.72.0)
+## Essential Calcit CLI Commands (0.74.4)
 
 ### Explore & Query
 
@@ -41,6 +41,7 @@ calcit query schema respo.core/render-with! respo.core/memo-comp-by
 calcit query def respo.core/render-with!
 calcit query search 'render-with!' --source project --exact
 calcit query refs 'app.schema/Op' --summary-only
+calcit query refs 'app.schema/store' --transitive --max-depth 3
 calcit query type-at app.updater/updater --all-bindings
 calcit analyze call-graph --root app.main/render-app! --ns-prefix app. --max-depth 3
 ```
