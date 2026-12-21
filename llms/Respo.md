@@ -1,6 +1,6 @@
 # Respo Development Guide for LLM Agents
 
-This guide summarizes the current Respo (`respo.calcit` 0.20.21+) architecture, typed APIs, and Calcit (`0.71.1`) CLI workflows for LLM agents. For the full upstream module guide, run:
+This guide summarizes the current Respo (`respo.calcit` 0.20.21+) architecture, typed APIs, and Calcit (`0.72.0`) CLI workflows for LLM agents. For the full upstream module guide, run:
 
 ```bash
 calcit docs agents --contract
@@ -29,7 +29,7 @@ calcit docs remote-libs readme respo.calcit --file docs/Respo-Agent.md --full
 
 ---
 
-## Essential Calcit CLI Commands (0.71.1)
+## Essential Calcit CLI Commands (0.72.0)
 
 ### Explore & Query
 
@@ -71,10 +71,11 @@ calcit edit apply --file .calcit/snippets/ops.cirru --expect-revision <rev> --ve
 
 ```bash
 calcit calcit.cirru edit format
-calcit calcit.cirru --check-only --all-defs --include-schemas
+calcit calcit.cirru --check-only --all-defs --include-tests --include-schemas
 calcit calcit.cirru fix --workflow strict --verify
 calcit calcit.cirru analyze typed-ir --summary-only
-calcit calcit.cirru test --backend native --require-match
+calcit calcit.cirru test --entry <entry> --backend native --require-match
+calcit calcit.cirru ir --sources-only --emit-path <dir>   # exports :deps / :calls / :callers / :referenced-by in :sources
 calcit calcit.cirru js --check-only
 calcit calcit.cirru js
 ```
@@ -236,4 +237,4 @@ defeffect focus-effect (active?)
 1. **Never hand-edit `calcit.cirru`** — use `calcit tree` / `calcit edit` / `calcit edit apply`.
 2. **Use `fn-type` (never deprecated `hint-fn`)** for function type annotations.
 3. **Never widen `Dynamic` or add `unsafe-coerce`** to silence type errors; fix the type boundary instead.
-4. **Verify after every change**: run `calcit --check-only --all-defs`, `calcit fix --workflow strict --verify`, and `calcit js --check-only` (plus project tests).
+4. **Verify after every change**: run `calcit --check-only --all-defs --include-tests`, `calcit fix --workflow strict --verify`, and `calcit js --check-only` (plus project tests).

@@ -56,10 +56,10 @@ jobs:
         test -f deps.cirru
         test ! -e compact.cirru
         test ! -e package.cirru
-        test "$(calcit --version)" = "0.71.1"
+        test "$(calcit --version)" = "0.72.0"
         calcit edit format
         git diff --exit-code -- calcit.cirru
-        calcit calcit.cirru --check-only --all-defs
+        calcit calcit.cirru --check-only --all-defs --include-tests
         calcit fix --workflow strict --verify
         yarn test:docs
         calcit analyze weak-types --only deprecated-call --summary-only --format json | jq -e '.data.summary.calls == 0'
