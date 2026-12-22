@@ -4,16 +4,16 @@ Calcit 是以结构化源码为基础的类型化函数式语言，主要用于 
 
 ## 安装与运行
 
-本网站示例以 Calcit **0.74.4** 和 `@calcit/procs` **0.74.4** 验证；升级前请查看 [发布说明](https://github.com/calcit-lang/calcit/releases)。开发分支可能包含尚未发布的 API 或更严格的规则；升级应用时应同时审阅编译器、运行时和模块版本。
+本网站示例以 Calcit **0.75.0** 和 `@calcit/procs` **0.75.0** 验证；升级前请查看 [发布说明](https://github.com/calcit-lang/calcit/releases)。开发分支可能包含尚未发布的 API 或更严格的规则；升级应用时应同时审阅编译器、运行时和模块版本。
 
 ```bash
-cargo install calcit --version 0.74.4 --locked
+cargo install calcit --version 0.75.0 --locked
 cargo install calcit-caps --version 0.1.2 --locked
 ```
 
 资源不足的 Linux 机器可优先使用 [GitHub Releases](https://github.com/calcit-lang/calcit/releases) 的预编译文件，包括 Ubuntu 22.04 的无 WASM 版本；选择匹配系统与架构的文件，不需要本机编译完整工具链。
 
-已有项目应先安装与其 `deps.cirru` 中声明版本一致的 Calcit 和 `@calcit/procs`；本网站使用的 0.74.4 不会自动替代项目的版本要求。在项目目录中安装依赖，再检查或构建：
+已有项目应先安装与其 `deps.cirru` 中声明版本一致的 Calcit 和 `@calcit/procs`；本网站使用的 0.75.0 不会自动替代项目的版本要求。在项目目录中安装依赖，再检查或构建：
 
 ```bash
 caps --strict --ci
@@ -104,7 +104,7 @@ calcit query context <namespace/definition> --format edn
 calcit docs read js-interop.md --full
 ```
 
-native 适合脚本和显式 FFI；WASM/WASI（基于 Perceus 引用计数与 WASI 0.3.1 Component 预览）提供受限目标，并不承诺任意 JS、DOM 或 native 模块可直接迁移。只有面向这些目标时才查询对应能力、宿主和构建方式：
+native 适合脚本和显式 FFI；WASM/WASI（基于 Perceus 引用计数与 WASI 0.3.1 Component 预览）提供受限目标，并在 WASI 0.3.1 下对齐了 `FsPath` 文本/字节与目录文件操作（包括 `.read-text`、`.write-text!`、`.read-dir`、`.walk-dir` 及 `.exists?`、`.read-bytes`、`.write-bytes!`、`.create-dir-all!`、`.remove-file!`、`.rename!`），但并不承诺任意 JS、DOM 或 native 模块可直接迁移。只有面向这些目标时才查询对应能力、宿主和构建方式：
 
 ```bash
 calcit wasm --help
