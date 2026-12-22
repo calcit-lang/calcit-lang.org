@@ -3,19 +3,17 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |respo.calcit/ |respo-ui.calcit/ |respo-markdown.calcit/ |reel.calcit/ |js-ffi/
       :type-slots $ {} $ :dispatch-op 'app.schema/Op
   :files $ {}
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
-        'add-link $ %{} 'CodeEntry (:doc |)
+        'add-link $ %{} 'CodeEntry
           :code $ quote $ defn add-link (title url)
             a $ {} (:inner-text title) (:class-name css/link) (:href url) (:target |_blank)
-          :examples $ []
           :schema $ quote $ Fn String String (-> respo.schema/Element)
-        'comp-agent-section $ %{} 'CodeEntry (:doc |)
+        'comp-agent-section $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-agent-section ()
             div
               {} (:class-name style-section) (:id |agent)
@@ -27,16 +25,14 @@
                 comp-step-card |03 "|结构化编辑" "|edit、tree、cursor、transaction 只改目标节点, 并发写入用 revision 保护。"
                 comp-step-card |04 "|严格验证" "|--check-only 与 calcit test 默认严格诊断, calcit fix 给出可审阅的迁移。"
               comp-terminal "|$ calcit docs agents --contract\n$ calcit query search 'Store' --source project\n$ calcit tree show app.schema/store --path ''\n$ calcit tree replace app.schema/store --path '<path>' \\\n    --input-format cirru --code 'quote <node>'\n$ calcit --check-only\n$ calcit test app.schema/store --require-match"
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component)
-        'comp-bg $ %{} 'CodeEntry (:doc |)
+        'comp-bg $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-bg ()
             ; img $ {} (:src |https://cdn.tiye.me/logo/calcit.png)
               :style $ {} (:width |60vw) (:z-index -10) (:min-width |480px) (:position :fixed) (:opacity 0.12) (:right 0) (:top |10vh)
             div $ {} $ :class-name (str-spaced |tile style-bg)
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component)
-        'comp-compare-section $ %{} 'CodeEntry (:doc |)
+        'comp-compare-section $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-compare-section ()
             div
               {} (:class-name style-section) (:id |why)
@@ -88,9 +84,8 @@
                 div
                   {} $ :class-name $ str-spaced style-compare-cell style-compare-good
                   <> "|默认严格检查, 定义可附带测试"
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component)
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (reel on-control)
             let
                 store $ :store reel
@@ -120,12 +115,11 @@
                 if dev?
                   Some $ comp-typed-reel (>> states :reel) reel ({}) on-control
                   , None
-          :examples $ []
           :schema $ quote $ Fn (reel.typed/State app.schema/Op app.schema/Store)
             Fn reel.typed/Control (-> Unit) (:features :io :state)
             -> respo.schema/Component
             :features :state
-        'comp-deep-read $ %{} 'CodeEntry (:doc |)
+        'comp-deep-read $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-deep-read ()
             div
               {} $ :class-name style-section
@@ -143,9 +137,8 @@
                   <> "|展开: 结构化源码与 AI Agent 完整流程"
                 comp-md-block (inline-content! |content/cirru.md)
                   {} $ :class-name |
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component) (:features :state)
-        'comp-ecosystem $ %{} 'CodeEntry (:doc |)
+        'comp-ecosystem $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-ecosystem ()
             div
               {} (:class-name style-section) (:id |ecosystem)
@@ -162,9 +155,8 @@
                         {} $ :style $ {} (:margin-top 8)
                         -> links $ map-indexed $ fn (idx link)
                           keyed-component idx $ comp-link link
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component)
-        'comp-footer $ %{} 'CodeEntry (:doc |)
+        'comp-footer $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-footer ()
             div
               {}
@@ -173,9 +165,8 @@
               <> "|Calcit · MIT"
               div ({}) (add-link |GitHub |https://github.com/calcit-lang/) (space-x 16)
                 add-link |Discussions |https://github.com/calcit-lang/calcit/discussions
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component)
-        'comp-hero $ %{} 'CodeEntry (:doc |)
+        'comp-hero $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-hero ()
             div
               {} $ :class-name style-hero2
@@ -227,9 +218,8 @@
                 div
                   {} $ :class-name style-install
                   <> "|cargo install calcit --locked && cargo install calcit-caps"
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component)
-        'comp-link $ %{} 'CodeEntry (:doc |)
+        'comp-link $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-link (link)
             match link $
               :link title sub-title url
@@ -241,9 +231,8 @@
                 if (not= sub-title |)
                   Some $ <> sub-title $ str-spaced css/font-fancy style-sub-title
                   , None
-          :examples $ []
           :schema $ quote $ Fn app.schema/DocLink (-> respo.schema/Component)
-        'comp-nav $ %{} 'CodeEntry (:doc |)
+        'comp-nav $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-nav ()
             div
               {} $ :class-name style-nav
@@ -263,9 +252,8 @@
                 a $ {} (:inner-text "|开始使用") (:href |#start) (:class-name style-nav-link)
                 a $ {} (:inner-text "|生态") (:href |#ecosystem) (:class-name style-nav-link)
                 a $ {} (:inner-text |GitHub) (:href |https://github.com/calcit-lang/calcit/) (:target |_blank) (:class-name style-nav-link)
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component)
-        'comp-pillars $ %{} 'CodeEntry (:doc |)
+        'comp-pillars $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-pillars ()
             div
               {} $ :class-name style-pillars
@@ -293,9 +281,8 @@
                 div
                   {} $ :class-name style-feature-content
                   <> "|check、test、docs check-md 与 fix 构成闭环, 文档示例也会被执行。"
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component)
-        'comp-promotions $ %{} 'CodeEntry (:doc |)
+        'comp-promotions $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-promotions ()
             div
               {} (:class-name css/row-parted)
@@ -328,9 +315,8 @@
                       :features :js-ffi
                     open-window! |https://repo.calcit-lang.org/calcit/docs/CalcitAgent.md |_blank
                     , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component)
-        'comp-section-head $ %{} 'CodeEntry (:doc |)
+        'comp-section-head $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-section-head (title lead)
             div ({})
               div
@@ -339,9 +325,8 @@
               div
                 {} $ :class-name style-section-lead
                 <> lead
-          :examples $ []
           :schema $ quote $ Fn String String (-> respo.schema/Component)
-        'comp-snippet-demo $ %{} 'CodeEntry (:doc |)
+        'comp-snippet-demo $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-snippet-demo (cursor state)
             div
               {} (:class-name css/row)
@@ -359,9 +344,8 @@
                     :tab value display
                     d! $ app.schema/Op :select-snippet cursor value
               comp-cirru-snippet $ trim $ pick-demo state
-          :examples $ []
           :schema $ quote $ Fn (List app.schema/CursorKey) Tag (-> respo.schema/Component)
-        'comp-start-section $ %{} 'CodeEntry (:doc |)
+        'comp-start-section $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-start-section ()
             div
               {} (:class-name style-section) (:id |start)
@@ -374,9 +358,8 @@
                   comp-step |3 "|运行或编译" "|calcit 读取 calcit.cirru 的默认入口, 按 mode 单次运行或生成 JavaScript; -w 开启监听。"
                   comp-step |4 "|结构化修改" "|用 calcit query、tree、edit 改 calcit.cirru, 再 --check-only 与 calcit test 验证。"
                 comp-terminal "|$ ls\ncalcit.cirru  deps.cirru  package.json\n\n$ caps --ci\n$ calcit --check-only\n✓ Check passed\n\n$ calcit          # run :entries.default once\n$ calcit js       # emit ES Modules to js-out/\n$ calcit -w       # watch and hot reload"
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component)
-        'comp-step $ %{} 'CodeEntry (:doc |)
+        'comp-step $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-step (idx title text)
             div
               {} (:class-name css/row)
@@ -391,9 +374,8 @@
                 div
                   {} $ :class-name style-feature-content
                   <> text
-          :examples $ []
           :schema $ quote $ Fn String String String (-> respo.schema/Component)
-        'comp-step-card $ %{} 'CodeEntry (:doc |)
+        'comp-step-card $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-step-card (idx title text)
             div
               {} $ :class-name style-step-card
@@ -406,14 +388,12 @@
               div
                 {} $ :class-name style-feature-content
                 <> text
-          :examples $ []
           :schema $ quote $ Fn String String String (-> respo.schema/Component)
-        'comp-terminal $ %{} 'CodeEntry (:doc |)
+        'comp-terminal $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-terminal (text)
             pre $ {} (:class-name style-terminal) (:inner-text text)
-          :examples $ []
           :schema $ quote $ Fn String (-> respo.schema/Component)
-        'comp-types-section $ %{} 'CodeEntry (:doc |)
+        'comp-types-section $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-types-section ()
             div
               {} (:class-name style-section) (:id |types)
@@ -425,9 +405,8 @@
                   space-y 12
                   comp-terminal "|$ calcit --check-only\n[W_FN_ARG_TYPE_MISMATCH] Function `app.main/add-one`\n  arg 1 expects type `:number`, but got `:string`\n  Expression: `app.main/add-one |hello`\n  @app.main/main! @3.1"
                 div ({}) (comp-step |A "|名义 Struct / Enum" "|领域数据有明确字段与变体, match 做穷尽检查。") (comp-step |B "|Option / Result" "|缺失与失败留在容器里, 用方法组合, 不靠 nil 传播。") (comp-step |C "|Dynamic 只在边界" "|JS FFI 与外部数据显式声明为开放值, 用解码器验证后再使用。") (comp-step |D "|诊断带证据" "|错误码、期望类型、实际类型和 AST 路径都在输出里, Agent 按证据修复。")
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component)
-        'comp-visual $ %{} 'CodeEntry (:doc |)
+        'comp-visual $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-visual ()
             div ({})
               div ({}) (<> "|Visual of Calcit Editor:")
@@ -435,116 +414,95 @@
                 {} $ :style $ {} (:display :flex)
                 img $ {} (:class-name style-editor-img)
                   :src |https://cos-sh.tiye.me/cos-up/00c992c3061ed59d8c7d533b7a31433b-calcit-editor.png
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component)
-        'demo-component $ %{} 'CodeEntry (:doc |)
+        'demo-component $ %{} 'CodeEntry
           :code $ quote $ def demo-component (inline-content! |content/demo/comp.cirru)
-          :examples $ []
           :schema $ quote String
-        'demo-match $ %{} 'CodeEntry (:doc |)
+        'demo-match $ %{} 'CodeEntry
           :code $ quote $ def demo-match (inline-content! |content/demo/match.cirru)
-          :examples $ []
           :schema $ quote String
-        'demo-persistent-data $ %{} 'CodeEntry (:doc |)
+        'demo-persistent-data $ %{} 'CodeEntry
           :code $ quote $ def demo-persistent-data (inline-content! |content/demo/persistent-data.cirru)
-          :examples $ []
           :schema $ quote String
-        'demo-pipeline $ %{} 'CodeEntry (:doc |)
+        'demo-pipeline $ %{} 'CodeEntry
           :code $ quote $ def demo-pipeline (inline-content! |content/demo/pipeline.cirru)
-          :examples $ []
           :schema $ quote String
-        'inline-content! $ %{} 'CodeEntry (:doc |)
+        'inline-content! $ %{} 'CodeEntry
           :code $ quote $ defmacro inline-content! (path)
             quasiquote $ include-text $ ~ path
-          :examples $ []
           :schema $ quote $ Macro (Expr String)
             -> $ Expr String
             :capabilities :fs-read
-        'open-window! $ %{} 'CodeEntry (:doc |)
+        'open-window! $ %{} 'CodeEntry
           :code $ quote $ defn open-window! (url target) (js/window.open url target) &unit
-          :examples $ []
           :schema $ quote $ Fn String String (-> Unit) (:features :js-ffi)
-        'pick-demo $ %{} 'CodeEntry (:doc |)
+        'pick-demo $ %{} 'CodeEntry
           :code $ quote $ defn pick-demo (k)
             match k (:match demo-match) (:pipeline demo-pipeline) (:component demo-component) (:persistent-data demo-persistent-data) (_ demo-match)
-          :examples $ []
           :schema $ quote $ Fn Tag (-> String)
-        'style-bg $ %{} 'CodeEntry (:doc |)
+        'style-bg $ %{} 'CodeEntry
           :code $ quote $ defstyle style-bg
             {} $ |& $ {} (:width |100vw) (:z-index |-10) (:position :fixed) (:opacity |0.5)
-          :examples $ []
           :schema $ quote String
-        'style-cards-containers $ %{} 'CodeEntry (:doc |)
+        'style-cards-containers $ %{} 'CodeEntry
           :code $ quote $ defstyle style-cards-containers
             {} $ |& $ {} (:display :grid) (:grid-template-columns "|repeat(auto-fit, minmax(min(300px, 100%), 1fr))") (:gap |20px) (:margin "|32px 0")
-          :examples $ []
           :schema $ quote String
-        'style-chip $ %{} 'CodeEntry (:doc |)
+        'style-chip $ %{} 'CodeEntry
           :code $ quote $ defstyle style-chip
             {} $ |& $ {} (:display :inline-flex) (:align-items :center) (:gap |8px) (:padding "|6px 14px") (:border-radius |999px) (:font-size |13px) (:font-weight |600)
               :color $ hsl 228 60 35
               :background-color $ hsl 0 0 100 0.7
               :border $ str "|1px solid " $ hsl 225 70 84
-          :examples $ []
           :schema $ quote String
-        'style-columns $ %{} 'CodeEntry (:doc |)
+        'style-columns $ %{} 'CodeEntry
           :code $ quote $ defstyle style-columns
             {} $ |& $ {} (:display :grid) (:grid-template-columns "|repeat(auto-fit, minmax(min(240px, 100%), 1fr))") (:gap |12px)
-          :examples $ []
           :schema $ quote String
-        'style-compare $ %{} 'CodeEntry (:doc |)
+        'style-compare $ %{} 'CodeEntry
           :code $ quote $ defstyle style-compare
             {} $ |& $ {} (:display :grid) (:grid-template-columns "|minmax(56px, 96px) 1fr 1fr") (:border-radius |16px) (:overflow :hidden)
               :border $ str "|1px solid " $ hsl 225 60 86
-          :examples $ []
           :schema $ quote String
-        'style-compare-cell $ %{} 'CodeEntry (:doc |)
+        'style-compare-cell $ %{} 'CodeEntry
           :code $ quote $ defstyle style-compare-cell
             {} $ |& $ {} (:padding "|14px 18px") (:font-size |15px) (:line-height |1.6)
               :border-top $ str "|1px solid " $ hsl 225 60 90
-          :examples $ []
           :schema $ quote String
-        'style-compare-good $ %{} 'CodeEntry (:doc |)
+        'style-compare-good $ %{} 'CodeEntry
           :code $ quote $ defstyle style-compare-good
             {} $ |& $ {}
               :background-color $ hsl 228 90 98
               :color $ hsl 230 50 25
-          :examples $ []
           :schema $ quote String
-        'style-compare-head $ %{} 'CodeEntry (:doc |)
+        'style-compare-head $ %{} 'CodeEntry
           :code $ quote $ defstyle style-compare-head
             {} $ |& $ {} (:padding "|12px 18px") (:font-weight |700) (:font-size |14px)
               :background-color $ hsl 228 80 96
-          :examples $ []
           :schema $ quote String
-        'style-compare-plain $ %{} 'CodeEntry (:doc |)
+        'style-compare-plain $ %{} 'CodeEntry
           :code $ quote $ defstyle style-compare-plain
             {} $ |& $ {}
               :color $ hsl 0 0 45
-          :examples $ []
           :schema $ quote String
-        'style-content $ %{} 'CodeEntry (:doc |)
+        'style-content $ %{} 'CodeEntry
           :code $ quote $ defstyle style-content
             {} $ |& $ {} (:margin "|0 auto") (:max-width |1200px) (:padding "|0 clamp(16px, 4vw, 40px)")
-          :examples $ []
           :schema $ quote String
-        'style-display-link $ %{} 'CodeEntry (:doc |)
+        'style-display-link $ %{} 'CodeEntry
           :code $ quote $ defstyle style-display-link
             {} $ |& $ {} (:text-decoration :none)
-          :examples $ []
           :schema $ quote String
-        'style-editor-img $ %{} 'CodeEntry (:doc |)
+        'style-editor-img $ %{} 'CodeEntry
           :code $ quote $ defstyle style-editor-img
             {} $ |& $ {} (:max-width "|min(100%, 720px)") (:margin :auto)
-          :examples $ []
           :schema $ quote String
-        'style-eyebrow $ %{} 'CodeEntry (:doc |)
+        'style-eyebrow $ %{} 'CodeEntry
           :code $ quote $ defstyle style-eyebrow
             {} $ |& $ {} (:font-size |13px) (:letter-spacing |3px) (:text-transform :uppercase) (:font-weight |600)
               :color $ hsl 240 70 60
-          :examples $ []
           :schema $ quote String
-        'style-feature $ %{} 'CodeEntry (:doc |)
+        'style-feature $ %{} 'CodeEntry
           :code $ quote $ defstyle style-feature
             {}
               |& $ {} (:border-radius |12px)
@@ -557,57 +515,48 @@
                 :transition-property |all
               |&:hover $ {} $ :box-shadow
                 str "|1px 2px 4px " $ hsl 0 0 0 0.2
-          :examples $ []
           :schema $ quote String
-        'style-feature-content $ %{} 'CodeEntry (:doc |)
+        'style-feature-content $ %{} 'CodeEntry
           :code $ quote $ defstyle style-feature-content
             {} $ |& $ {} (:line-height |1.7) (:font-size |15px)
               :color $ hsl 0 0 35
               ; :font-family ui/font-fancy
               :font-weight 100
-          :examples $ []
           :schema $ quote String
-        'style-feature-title $ %{} 'CodeEntry (:doc |)
+        'style-feature-title $ %{} 'CodeEntry
           :code $ quote $ defstyle style-feature-title
             {} $ |& $ {} (:font-size |16px) (:font-weight |900)
-          :examples $ []
           :schema $ quote String
-        'style-footer $ %{} 'CodeEntry (:doc |)
+        'style-footer $ %{} 'CodeEntry
           :code $ quote $ defstyle style-footer
             {} $ |& $ {} (:margin-top |96px) (:padding "|24px 0 48px") (:font-size |14px)
               :border-top $ str "|1px solid " $ hsl 0 0 90
               :color $ hsl 0 0 45
-          :examples $ []
           :schema $ quote String
-        'style-hero $ %{} 'CodeEntry (:doc |)
+        'style-hero $ %{} 'CodeEntry
           :code $ quote $ defstyle style-hero
             {} $ |& $ {} (:padding "|72px 0 40px") (:display :flex) (:flex-direction :column) (:align-items :center) (:text-align :center) (:gap |16px)
-          :examples $ []
           :schema $ quote String
-        'style-hero-tagline $ %{} 'CodeEntry (:doc |)
+        'style-hero-tagline $ %{} 'CodeEntry
           :code $ quote $ defstyle style-hero-tagline
             {} $ |& $ {} (:font-size |22px) (:line-height |1.4) (:font-weight |600)
               :color $ hsl 240 50 40
-          :examples $ []
           :schema $ quote String
-        'style-hero-title $ %{} 'CodeEntry (:doc |)
+        'style-hero-title $ %{} 'CodeEntry
           :code $ quote $ defstyle style-hero-title
             {} $ |& $ {} (:font-size "|clamp(34px, 5vw, 54px)") (:line-height |1.12) (:letter-spacing |-1.2px) (:font-weight |800) (:margin "|14px 0 18px")
               :color $ hsl 230 45 18
-          :examples $ []
           :schema $ quote String
-        'style-hero2 $ %{} 'CodeEntry (:doc |)
+        'style-hero2 $ %{} 'CodeEntry
           :code $ quote $ defstyle style-hero2
             {} $ |& $ {} (:display :grid) (:grid-template-columns "|repeat(auto-fit, minmax(min(420px, 100%), 1fr))") (:gap |48px) (:align-items :center) (:padding "|72px 0 24px")
-          :examples $ []
           :schema $ quote String
-        'style-install $ %{} 'CodeEntry (:doc |)
+        'style-install $ %{} 'CodeEntry
           :code $ quote $ defstyle style-install
             {} $ |& $ {} (:font-family "|Menlo, Consolas, monospace") (:font-size |14px) (:padding "|10px 20px") (:border-radius |8px) (:color :white)
               :background-color $ hsl 230 25 16
-          :examples $ []
           :schema $ quote String
-        'style-main-button $ %{} 'CodeEntry (:doc |)
+        'style-main-button $ %{} 'CodeEntry
           :code $ quote $ defstyle style-main-button
             {}
               |button& $ {} (:color :white)
@@ -619,170 +568,144 @@
                 :transform "|translateY(-1px)"
               |button&:active $ {} (:color :white)
                 :background-color $ hsl 220 80 70
-          :examples $ []
           :schema $ quote String
-        'style-main-title $ %{} 'CodeEntry (:doc |)
+        'style-main-title $ %{} 'CodeEntry
           :code $ quote $ defstyle style-main-title
             {} $ |& $ {} (:font-size |32px) (:line-height |1.2) (:letter-spacing |-0.5px) (:font-family "|Federo, cursive")
-          :examples $ []
           :schema $ quote String
-        'style-nav $ %{} 'CodeEntry (:doc |)
+        'style-nav $ %{} 'CodeEntry
           :code $ quote $ defstyle style-nav
             {} $ |& $ {} (:position :sticky) (:top 12) (:z-index 20) (:display :flex) (:align-items :center) (:justify-content :space-between) (:padding "|8px 16px") (:margin-top |12px) (:gap |16px) (:flex-wrap :wrap) (:border-radius |16px)
               :background-color $ hsl 220 60 99 0.55
               :backdrop-filter "|blur(14px) saturate(1.4)"
               :border $ str "|1px solid " $ hsl 225 80 80 0.35
               :box-shadow "|0 4px 20px hsla(225,60%,50%,0.12)"
-          :examples $ []
           :schema $ quote String
-        'style-nav-brand $ %{} 'CodeEntry (:doc |)
+        'style-nav-brand $ %{} 'CodeEntry
           :code $ quote $ defstyle style-nav-brand
             {} $ |& $ {} (:font-family "|Federo, cursive") (:font-size |20px)
-          :examples $ []
           :schema $ quote String
-        'style-nav-link $ %{} 'CodeEntry (:doc |)
+        'style-nav-link $ %{} 'CodeEntry
           :code $ quote $ defstyle style-nav-link
             {} $ |& $ {} (:text-decoration :none) (:font-size |14px) (:padding "|4px 10px") (:border-radius |8px)
               :color $ hsl 0 0 30
               :hover $ {} $ :background-color (hsl 240 60 95)
-          :examples $ []
           :schema $ quote String
-        'style-pillars $ %{} 'CodeEntry (:doc |)
+        'style-pillars $ %{} 'CodeEntry
           :code $ quote $ defstyle style-pillars
             {} $ |& $ {} (:display :grid) (:grid-template-columns "|repeat(auto-fit, minmax(260px, 1fr))") (:gap |20px) (:margin-top |56px)
-          :examples $ []
           :schema $ quote String
-        'style-promo-button $ %{} 'CodeEntry (:doc |)
+        'style-promo-button $ %{} 'CodeEntry
           :code $ quote $ defstyle style-promo-button
             {} $ |& $ {} (:line-height |40px) (:border-radius |24px) (:padding "|0 24px") (:font-size |15px) (; :font-family "|Federo, cursive")
-          :examples $ []
           :schema $ quote String
-        'style-secondary-title $ %{} 'CodeEntry (:doc |)
+        'style-secondary-title $ %{} 'CodeEntry
           :code $ quote $ defstyle style-secondary-title
             {} $ |& $ {} (:font-size |16px) (:line-height |1.6)
               :color $ hsl 0 0 40
-          :examples $ []
           :schema $ quote String
-        'style-section $ %{} 'CodeEntry (:doc |)
+        'style-section $ %{} 'CodeEntry
           :code $ quote $ defstyle style-section
             {} $ |& $ {} (:margin "|40px 0 0") (:padding "|clamp(24px, 4vw, 40px) clamp(18px, 4vw, 44px)") (:border-radius |24px)
               :background-color $ hsl 0 0 100 0.78
               :backdrop-filter "|blur(10px)"
               :border $ str "|1px solid " $ hsl 225 70 86 0.7
               :box-shadow "|0 12px 40px hsla(225,60%,40%,0.08)"
-          :examples $ []
           :schema $ quote String
-        'style-section-lead $ %{} 'CodeEntry (:doc |)
+        'style-section-lead $ %{} 'CodeEntry
           :code $ quote $ defstyle style-section-lead
             {} $ |& $ {} (:font-size |16px) (:line-height |1.7) (:max-width |760px) (:margin-bottom |24px)
               :color $ hsl 0 0 38
-          :examples $ []
           :schema $ quote String
-        'style-section-title $ %{} 'CodeEntry (:doc |)
+        'style-section-title $ %{} 'CodeEntry
           :code $ quote $ defstyle style-section-title
             {} $ |& $ {} (:font-size |26px) (:font-weight |700) (:letter-spacing |-0.3px) (:margin-bottom |8px)
-          :examples $ []
           :schema $ quote String
-        'style-step-badge $ %{} 'CodeEntry (:doc |)
+        'style-step-badge $ %{} 'CodeEntry
           :code $ quote $ defstyle style-step-badge
             {} $ |& $ {} (:width |28px) (:height |28px) (:border-radius |14px) (:display :flex) (:align-items :center) (:justify-content :center) (:font-weight |700) (:color :white) (:flex-shrink 0)
               :background-color $ hsl 240 90 76
-          :examples $ []
           :schema $ quote String
-        'style-step-card $ %{} 'CodeEntry (:doc |)
+        'style-step-card $ %{} 'CodeEntry
           :code $ quote $ defstyle style-step-card
             {} $ |& $ {} (:padding "|18px 20px") (:border-radius |16px) (:position :relative)
               :background-color $ hsl 228 90 97
               :border $ str "|1px solid " $ hsl 225 70 88
-          :examples $ []
           :schema $ quote String
-        'style-step-num $ %{} 'CodeEntry (:doc |)
+        'style-step-num $ %{} 'CodeEntry
           :code $ quote $ defstyle style-step-num
             {} $ |& $ {} (:font-family "|Federo, cursive") (:font-size |30px) (:line-height |1) (:margin-bottom |10px)
               :color $ hsl 240 80 68
-          :examples $ []
           :schema $ quote String
-        'style-sub-title $ %{} 'CodeEntry (:doc |)
+        'style-sub-title $ %{} 'CodeEntry
           :code $ quote $ defstyle style-sub-title
             {} $ |& $ {}
               :color $ hsl 0 0 50
-          :examples $ []
           :schema $ quote String
-        'style-terminal $ %{} 'CodeEntry (:doc |)
+        'style-terminal $ %{} 'CodeEntry
           :code $ quote $ defstyle style-terminal
             {} $ |& $ {} (:font-family "|Menlo, Consolas, monospace") (:font-size |13px) (:line-height |1.7) (:padding "|16px 20px") (:border-radius |12px) (:margin 0) (:overflow-x :auto) (:white-space :pre) (:color :white)
               :background-color $ hsl 230 25 14
               :box-shadow "|0 8px 24px hsla(230,40%,20%,0.18)"
-          :examples $ []
           :schema $ quote String
-        'style-timeline $ %{} 'CodeEntry (:doc |)
+        'style-timeline $ %{} 'CodeEntry
           :code $ quote $ defstyle style-timeline
             {} $ |& $ {} (:display :grid) (:grid-template-columns "|repeat(auto-fit, minmax(210px, 1fr))") (:gap |16px) (:margin-bottom |24px)
-          :examples $ []
           :schema $ quote String
-        'style-two-col $ %{} 'CodeEntry (:doc |)
+        'style-two-col $ %{} 'CodeEntry
           :code $ quote $ defstyle style-two-col
             {} $ |& $ {} (:display :grid) (:grid-template-columns "|repeat(auto-fit, minmax(min(340px, 100%), 1fr))") (:gap |24px) (:align-items :start)
-          :examples $ []
           :schema $ quote String
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require (respo-ui.core :as ui)
-            respo.util.format :refer $ hsl
-            respo.core :refer $ defcomp defeffect <> >> div button textarea span input a body img keyed-> keyed-element keyed-component h2 pre create-element state-cursor pick-state
-            respo.comp.space :refer $ space-x space-y
-            reel.comp.reel :refer $ comp-typed-reel
-            respo-md.comp.md :refer $ comp-md comp-md-block
-            app.config :refer $ dev?
-            respo.css :refer $ defstyle
-            respo-ui.css :as css
-            app.schema :refer $ doc-features doc-columns
-            respo-ui.comp :refer $ comp-tabs comp-cirru-snippet
-            respo-ui.schema :as ui-schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require (respo-ui.core :as ui)
+          respo.util.format :refer $ hsl
+          respo.core :refer $ defcomp defeffect <> >> div button textarea span input a body img keyed-> keyed-element keyed-component h2 pre create-element state-cursor pick-state
+          respo.comp.space :refer $ space-x space-y
+          reel.comp.reel :refer $ comp-typed-reel
+          respo-md.comp.md :refer $ comp-md comp-md-block
+          app.config :refer $ dev?
+          respo.css :refer $ defstyle
+          respo-ui.css :as css
+          app.schema :refer $ doc-features doc-columns
+          respo-ui.comp :refer $ comp-tabs comp-cirru-snippet
+          respo-ui.schema :as ui-schema
     'app.config $ %{} 'FileEntry
       :defs $ {}
-        'cdn? $ %{} 'CodeEntry (:doc |)
+        'cdn? $ %{} 'CodeEntry
           :code $ quote $ def cdn? (detect-cdn?)
-          :examples $ []
           :schema $ quote Bool
-        'detect-cdn? $ %{} 'CodeEntry (:doc |)
+        'detect-cdn? $ %{} 'CodeEntry
           :code $ quote $ defn detect-cdn? ()
             = |true $ .unwrap-or (get-env |cdn) |false
-          :examples $ []
           :schema $ quote $ Fn (-> Bool) (:features :io)
-        'dev? $ %{} 'CodeEntry (:doc |)
+        'dev? $ %{} 'CodeEntry
           :code $ quote $ def dev? true
-          :examples $ []
           :schema $ quote Bool
-        'site $ %{} 'CodeEntry (:doc |)
+        'site $ %{} 'CodeEntry
           :code $ quote $ def site
             app.schema/SiteConfig :dev-ui |http://localhost:8100/main-fonts.css :release-ui |https://cdn.tiye.me/favored-fonts/main-fonts.css :cdn-url |https://cdn.tiye.me/calcit-workflow/ :title |Calcit :icon |https://cdn.tiye.me/logo/mvc-works.png :storage-key |workflow
-          :examples $ []
           :schema $ quote app.schema/SiteConfig
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.config
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.config
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        '*reel $ %{} 'CodeEntry (:doc |)
+        '*reel $ %{} 'CodeEntry
           :code $ quote $ defref *reel (typed/new-reel schema/store)
-          :examples $ []
           :schema $ quote $ Ref (typed/State schema/Op schema/Store)
-        'dispatch-control! $ %{} 'CodeEntry (:doc |)
+        'dispatch-control! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch-control! (control)
             reset! *reel $ typed/apply-control updater @*reel control
             render-app!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn typed/Control (-> Unit) (:features :io :state)
-        'dispatch-op! $ %{} 'CodeEntry (:doc |)
+        'dispatch-op! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch-op! (action)
             reset! *reel $ typed/record-op updater @*reel action (generate-id!)
               :timestamp $ shared/date-now-snapshot
             render-app!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :state)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             println "|Running mode:" $ if config/dev? |dev |release
             render-app!
@@ -795,23 +718,20 @@
                 dispatch! :hydrate-storage $ calcit.js/extract-cirru-edn $ js/JSON.parse raw
             println "|App started."
             println "|@@@@@@@@@@@@@@@@\n@\n@  Well, code is not minified on purpose~\n@\n@   although it's still bundled with Vite.\n@\n@@@@@@@@@@@@@@@@"
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'mount-target $ %{} 'CodeEntry (:doc |)
+        'mount-target $ %{} 'CodeEntry
           :code $ quote $ defn mount-target ()
             match (respo-dom/query-selector |.app)
               (:some element) element
               (:none) (raise |Missing-app-element)
-          :examples $ []
           :schema $ quote $ Fn (-> respo.dom/DomElement) (:features :js-ffi)
-        'persist-storage! $ %{} 'CodeEntry (:doc |)
+        'persist-storage! $ %{} 'CodeEntry
           :code $ quote $ defn persist-storage! ()
             browser/storage-set! (:storage-key config/site)
               format-cirru-edn $ :store @*reel
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
               do (clear-cache!)
@@ -822,67 +742,57 @@
               (js-cast hud! (Fn String JsObject (-> Unit) (:features :js-ffi)))
                 , |error build-errors
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             render-with! (mount-target)
               fn () $ comp-container (deref *reel) dispatch-control!
               , dispatch-op!
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'repeat! $ %{} 'CodeEntry (:doc |)
+        'repeat! $ %{} 'CodeEntry
           :code $ quote $ defn repeat! (duration cb)
             browser/set-interval! cb $ * 1000 duration
             , &unit
-          :examples $ []
           :schema $ quote $ Fn Number
             Fn $ -> Unit
             -> Unit
             :features :js-ffi
-        'snippets $ %{} 'CodeEntry (:doc |)
+        'snippets $ %{} 'CodeEntry
           :code $ quote $ defn snippets () (println config/cdn?)
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            respo.core :refer $ render-with! clear-cache!
-            app.comp.container :refer $ comp-container
-            app.updater :refer $ updater
-            app.schema :as schema
-            reel.util :refer $ listen-devtools-toggle!
-            reel.typed :as typed
-            app.config :as config
-            js-ffi.browser :as browser
-            js-ffi.shared :as shared
-            |./calcit.build-errors :default build-errors
-            |bottom-tip :default hud!
-            respo.ffi.browser :as respo-dom
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          respo.core :refer $ render-with! clear-cache!
+          app.comp.container :refer $ comp-container
+          app.updater :refer $ updater
+          app.schema :as schema
+          reel.util :refer $ listen-devtools-toggle!
+          reel.typed :as typed
+          app.config :as config
+          js-ffi.browser :as browser
+          js-ffi.shared :as shared
+          |./calcit.build-errors :default build-errors
+          |bottom-tip :default hud!
+          respo.ffi.browser :as respo-dom
     'app.schema $ %{} 'FileEntry
       :defs $ {}
-        'CursorKey $ %{} 'CodeEntry (:doc |)
+        'CursorKey $ %{} 'CodeEntry
           :code $ quote $ defunion CursorKey Tag String Number
-          :examples $ []
           :schema $ quote UnionDef
-        'DocColumn $ %{} 'CodeEntry (:doc |)
+        'DocColumn $ %{} 'CodeEntry
           :code $ quote $ defenum DocColumn
             :column String $ List app.schema/DocLink
-          :examples $ []
           :schema $ quote EnumDef
-        'DocFeature $ %{} 'CodeEntry (:doc |)
+        'DocFeature $ %{} 'CodeEntry
           :code $ quote $ defenum DocFeature (:feature String String)
-          :examples $ []
           :schema $ quote EnumDef
-        'DocLink $ %{} 'CodeEntry (:doc |)
+        'DocLink $ %{} 'CodeEntry
           :code $ quote $ defenum DocLink (:link String String String)
-          :examples $ []
           :schema $ quote EnumDef
-        'Op $ %{} 'CodeEntry (:doc |)
+        'Op $ %{} 'CodeEntry
           :code $ quote $ defenum Op
             :select-snippet (List app.schema/CursorKey) Tag
             :hydrate-storage app.schema/Store
-          :examples $ []
           :schema $ quote EnumDef
           :tests $ [] $ %{} 'TestEntry (:name |checked-state-cursor)
             :code $ quote $ let
@@ -897,20 +807,17 @@
                 (:ok _) false
                 (:err message) (includes? message |CursorKey)
             :tags $ #{} :unit
-        'SiteConfig $ %{} 'CodeEntry (:doc |)
+        'SiteConfig $ %{} 'CodeEntry
           :code $ quote $ defstruct SiteConfig (:dev-ui String) (:release-ui String) (:cdn-url String) (:title String) (:icon String) (:storage-key String)
-          :examples $ []
           :schema $ quote StructDef
-        'SnippetStateNode $ %{} 'CodeEntry (:doc |)
+        'SnippetStateNode $ %{} 'CodeEntry
           :code $ quote $ defunion SnippetStateNode Tag (List CursorKey) (Map CursorKey SnippetStateNode)
-          :examples $ []
           :schema $ quote UnionDef
-        'Store $ %{} 'CodeEntry (:doc |)
+        'Store $ %{} 'CodeEntry
           :code $ quote $ defstruct Store
             :states $ Map CursorKey SnippetStateNode
-          :examples $ []
           :schema $ quote StructDef
-        'decode-store $ %{} 'CodeEntry (:doc |)
+        'decode-store $ %{} 'CodeEntry
           :code $ quote $ defn decode-store (data)
             let
                 fields-opt $ match (try-struct->map data)
@@ -931,12 +838,11 @@
                         (:err _) None
                     (:none) None
                 (:none) None
-          :examples $ []
           :schema $ quote $ Fn Input
             -> $ Option Store
             :generics Input
             :open :decode
-        'doc-columns $ %{} 'CodeEntry (:doc |)
+        'doc-columns $ %{} 'CodeEntry
           :code $ quote $ def doc-columns
             []
               DocColumn :column "|起点" $ [] (DocLink :link |Guidebook "|语言与工具的完整指南" |https://repo.calcit-lang.org/guidebook/)
@@ -948,9 +854,8 @@
                 DocLink :link "|Error viewer" | |https://github.com/calcit-lang/calcit-error-viewer
                 DocLink :link "|IR viewer" | |https://github.com/calcit-lang/calcit-ir-viewer
               DocColumn :column "|视频" $ [] (DocLink :link "|命令行接入 AI 代码生成的探索" | |https://www.bilibili.com/video/BV1Rbv6BtE48/) (DocLink :link "|更新记录: Traits" | |https://www.bilibili.com/video/BV1JWF9ziEpc/) (DocLink :link "|更新记录: 类型标注相关的思考" | |https://www.bilibili.com/video/BV18DzDBZExw/)
-          :examples $ []
           :schema $ quote $ List DocColumn
-        'doc-features $ %{} 'CodeEntry (:doc |)
+        'doc-features $ %{} 'CodeEntry
           :code $ quote $ def doc-features
             []
               DocFeature :feature "|结构化源码与查询" "|query、tree、edit、cursor、transaction 与 analyze 命令围绕 calcit.cirru 的语法树工作, 人类和 AI Agent 都能按“查询, 修改, 验证”的闭环操作。"
@@ -961,18 +866,16 @@
               DocFeature :feature "|JavaScript 与 native" "|生成可读的 ES Modules 供 Vite、浏览器和 Node.js 使用, 也能用 Rust 解释器直接运行脚本; WASM/WASI 是受限目标。"
               DocFeature :feature "|热更新友好" "|watch 模式重新编译并调用显式的 reload 函数, 在开发 Respo 等应用时保留状态。"
               DocFeature :feature "|文档同样可验证" "|docs check-md 会执行文档里的 Cirru 示例, calcit docs 可从命令行查询语言与模块文档。"
-          :examples $ []
           :schema $ quote $ List DocFeature
-        'store $ %{} 'CodeEntry (:doc |)
+        'store $ %{} 'CodeEntry
           :code $ quote $ def store
             Store :states $ {} $ :cursor ([])
-          :examples $ []
           :schema $ quote Store
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.schema
     'app.updater $ %{} 'FileEntry
       :defs $ {} $ 'updater
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn updater (store op op-id op-time)
             match op
               (:select-snippet cursor selection)
@@ -981,8 +884,7 @@
                   Map app.schema/CursorKey app.schema/SnippetStateNode
               (:hydrate-storage data) data
               _ store
-          :examples $ []
           :schema $ quote $ Fn app.schema/Store app.schema/Op String Number (-> app.schema/Store)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.updater
-          :require $ respo.cursor :refer $ update-state-tree
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.updater $ :require
+          respo.cursor :refer $ update-state-tree
