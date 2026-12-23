@@ -4,16 +4,16 @@ Calcit 是以结构化源码为基础的类型化函数式语言，主要用于 
 
 ## 安装与运行
 
-本网站示例以 Calcit **0.75.0** 和 `@calcit/procs` **0.75.0** 验证；升级前请查看 [发布说明](https://github.com/calcit-lang/calcit/releases)。开发分支可能包含尚未发布的 API 或更严格的规则；升级应用时应同时审阅编译器、运行时和模块版本。
+本网站示例以 Calcit **0.78.0** 和 `@calcit/procs` **0.78.0** 验证；升级前请查看 [发布说明](https://github.com/calcit-lang/calcit/releases)。开发分支可能包含尚未发布的 API 或更严格的规则；升级应用时应同时审阅编译器、运行时和模块版本。
 
 ```bash
-cargo install calcit --version 0.75.0 --locked
-cargo install calcit-caps --version 0.1.2 --locked
+cargo install calcit --version 0.78.0 --locked
+cargo install calcit-caps --version 0.2.1 --locked
 ```
 
 资源不足的 Linux 机器可优先使用 [GitHub Releases](https://github.com/calcit-lang/calcit/releases) 的预编译文件，包括 Ubuntu 22.04 的无 WASM 版本；选择匹配系统与架构的文件，不需要本机编译完整工具链。
 
-已有项目应先安装与其 `deps.cirru` 中声明版本一致的 Calcit 和 `@calcit/procs`；本网站使用的 0.75.0 不会自动替代项目的版本要求。在项目目录中安装依赖，再检查或构建：
+已有项目应先安装与其 `deps.cirru` 中声明版本一致的 Calcit 和 `@calcit/procs`；本网站使用的 0.78.0 不会自动替代项目的版本要求。在项目目录中安装依赖，再检查或构建：
 
 ```bash
 caps --strict --ci
@@ -22,6 +22,17 @@ calcit js
 ```
 
 `calcit` 根据 Snapshot entry 单次运行或生成目标，`calcit -w` 显式开启 watch。JS 项目还需要匹配的 `@calcit/procs` 和 Node.js；Vite 等工具负责打包和开发服务。
+
+单文件 Snapshot 也可直接作为独立脚本运行，并保留完整的结构化 `query` / `edit` / `tree` / `test` 工具链：
+
+```bash
+calcit init --script hello.cirru
+./hello.cirru --env prod -n 3
+calcit --script hello.cirru -- --help
+calcit -q calcit.cirru -- --env prod
+```
+
+`calcit init --script` 生成带 `#!/usr/bin/env -S calcit --script` shebang 与可执行权限的紧凑 Snapshot，所有结构化编辑与 `calcit edit format` 写回均保留首行 shebang 和文件权限位。`--script` 自动隐含 `-q` / `--quiet`（静默 stderr 启动与耗时横幅，保留诊断和脚本 `eprintln` 输出），并将脚本路径后的全部参数原样传给 `get-args`；普通直接运行可用 `--` 透传参数。独立 Snapshot 可在 `:modules` 中直接写版本坐标 `<owner>/<repo>@<ref>` 从全局缓存 `~/.config/calcit/module-caches/`（由 `caps download` 预拉取）或全局模块目录 `~/.config/calcit/modules/` 解析依赖。Native、JavaScript 与 WASI 0.3 共享一致的脚本宿主原语：`cwd`、`env-map`、`stdin-tty?`、`stdout-tty?` 和 `read-stdin-line`。
 
 ## 不可变数据与类型推断
 
@@ -86,6 +97,24 @@ let
     parsed $ try-parse-json-as |[1,2,3] (List Number)
   assert= (Result :ok ([] 1 2 3)) parsed
   assert= |[1,2,3] $ format-json-as ([] 1 2 3) (List Number)
+```
+
+Cirru EDN 边界同样提供对称的编译期受检编解码原语 `format-cirru-edn-as` 与 `try-parse-cirru-edn-as`，在 Native、JavaScript 和 WASI 三端一步完成静态类型往返：`format-cirru-edn-as` 将 `defstruct` 写出为无 `%` 前缀的 `{}` tag-keyed Map（自动省略 `Option :none` 字段）、枚举写出为 `:variant` 或 `(:: :variant ...)`、`Buffer` 写出为紧凑单叶子 `(buf cafe01)`；`try-parse-cirru-edn-as` 同时宽读这套静态标准写法与历史 `%{} 'StructName` / `%:: 'EnumName` 名义存档：
+
+```cirru
+defenum SyncMode (:fast) (:retry Number)
+
+defstruct SyncConfig (:host String) (:mode SyncMode)
+  :note $ Option String
+  :token Buffer
+
+let
+    cfg $ SyncConfig :host |127.0.0.1 :mode (SyncMode :retry 3) :note None :token (&buffer 0xca 0xfe 0x01)
+    wire $ format-cirru-edn-as cfg SyncConfig
+    legacy "|%{} :SyncConfig (:host |127.0.0.1) (:mode (%:: :SyncMode :retry 3)) (:token (buf ca fe 01))"
+  assert= "|{} (:host |127.0.0.1) (:mode (:: :retry 3)) (:token (buf cafe01))" wire
+  assert= (Result :ok cfg) (try-parse-cirru-edn-as wire SyncConfig)
+  assert= (Result :ok cfg) (try-parse-cirru-edn-as legacy SyncConfig)
 ```
 
 ## JavaScript、native 与 WASI
