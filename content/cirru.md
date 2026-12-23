@@ -12,6 +12,10 @@ calcit docs agents --contract
 
 首次使用或需要完整上下文时读取 `calcit docs agents --full`。CLI 版本应匹配 `deps.cirru :calcit-version`；不要为绕过写入门禁删除版本声明。
 
+一次性验证表达式、类型推导或宏展开时，用 `calcit eval --dep ./ '<expr>'` 显式挂载当前项目定义（不自动执行项目 `init-fn`，位置参数 `calcit calcit.cirru eval ...` 不会自动加载项目上下文）；编写可复用的命令行工具脚本时，用单文件 Snapshot 脚本 `calcit --script <file.cirru> <args...>`（通过 `calcit init --script` 创建带 `#!/usr/bin/env -S calcit --script` shebang 的可执行 Snapshot，静默运行时横幅并将参数原样传给 `get-args`，同时保留完整的 `query`、`edit`、`tree`、`test` 与 `--check-only` 支持）。
+
+`calcit edit format` 按单一事实来源收敛 Snapshot 元数据：入口已声明 `:target` 且运行模式与默认推导一致（`:browser` / `:node` 推导为 `:js`，`:native` / `:wasm` 推导为 `:native`）时省略冗余 `:mode`；同级存在 `deps.cirru` 时自动精简已被 `:dependencies` 覆盖的外部 `:modules`（保留本地 `./*.cirru`、自定义子入口、`:dev-dependencies` 及独立脚本的 `<owner>/<repo>@<ref>` 版本坐标）；所有结构化写回命令均保留文件首行 `#!` shebang 与可执行权限位（收敛后的 Snapshot 需 Calcit >= 0.76.0 读取）。
+
 一个小步工作流（下面的 target 和 path 都是占位符，必须从查询结果替换）：
 
 ```bash

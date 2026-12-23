@@ -36,11 +36,11 @@ jobs:
         yarn --version
 
     - name: Set up Calcit and Caps
-      uses: calcit-lang/setup-calcit@v1.5.3
+      uses: calcit-lang/setup-calcit@v1.5.4
       with:
         tools: calcit,caps
         deps-file: deps.cirru
-        caps-version: "0.2.0"
+        caps-version: "0.2.1"
 
     - name: Resolve immutable dependencies
       run: |
@@ -56,7 +56,7 @@ jobs:
         test -f deps.cirru
         test ! -e compact.cirru
         test ! -e package.cirru
-        test "$(calcit --version)" = "0.76.0"
+        test "$(calcit --version)" = "0.78.0"
         calcit edit format
         git diff --exit-code -- calcit.cirru
         calcit calcit.cirru --check-only --all-defs --include-tests
