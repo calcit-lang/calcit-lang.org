@@ -1,6 +1,6 @@
 ## Calcit 官网
 
-在线阅读源码（`calcit.cirru`）：[Calcit Viewer](https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/calcit-lang.org)
+在线阅读源码（`calcit.cirru`）：<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/calcit-lang.org" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>
 
 本项目使用 Calcit / `@calcit/procs` 0.78.0、Reel 0.11.32、Respo 0.20.24、UI 0.16.26、Markdown 0.9.27 和 JS FFI 0.2.55。升级后重新严格安装、编译前端并刷新页面。
 
