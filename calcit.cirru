@@ -432,7 +432,6 @@
             quasiquote $ include-text $ ~ path
           :schema $ quote $ Macro (Expr String)
             -> $ Expr String
-            :capabilities :fs-read
         'open-window! $ %{} 'CodeEntry
           :code $ quote $ defn open-window! (url target) (js/window.open url target) &unit
           :schema $ quote $ Fn String String (-> Unit) (:features :js-ffi)
