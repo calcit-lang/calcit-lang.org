@@ -1,5 +1,7 @@
 ## Calcit 官网
 
+在线阅读源码（`calcit.cirru`）：[Calcit Viewer](https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/calcit-lang.org)
+
 本项目使用 Calcit / `@calcit/procs` 0.78.0、Reel 0.11.32、Respo 0.20.24、UI 0.16.26、Markdown 0.9.27 和 JS FFI 0.2.55。升级后重新严格安装、编译前端并刷新页面。
 
 Respo 的派发槽直接绑定具名 `Op`（`dispatch-op!`），Reel 面板和快捷键使用独立的 `Control` 回调（`dispatch-control!`），避免经由中间 union 再分发引入隐式动态绑定。状态游标仅接受 Tag、字符串和数字。
