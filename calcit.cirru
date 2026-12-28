@@ -104,10 +104,9 @@
                     {} (:class-name style-section) (:id |glance)
                     comp-section-head "|语言一瞥" "|不可变数据、模式匹配、管道宏和 Respo 组件。切换标签查看示例。"
                     let
-                        snippet-states $ >> states :snippets
-                        snippet-cursor $ decode-map-as (state-cursor snippet-states) (List app.schema/CursorKey)
-                        snippet-selection $ pick-state snippet-states Tag :match
-                      comp-snippet-demo snippet-cursor snippet-selection
+                        snippet-slot $ use-state (>> states :snippets) Tag :match
+                        snippet-cursor $ decode-map-as (.cursor snippet-slot) (List app.schema/CursorKey)
+                      comp-snippet-demo snippet-cursor $ .get snippet-slot
                   comp-start-section
                   comp-ecosystem
                   comp-deep-read
@@ -658,7 +657,6 @@
       :ns $ %{} 'NsEntry $ :code
         quote $ ns app.comp.container $ :require (respo-ui.core :as ui)
           respo.util.format :refer $ hsl
-          respo.core :refer $ defcomp defeffect <> >> div button textarea span input a body img keyed-> keyed-element keyed-component h2 pre create-element state-cursor pick-state
           respo.comp.space :refer $ space-x space-y
           reel.comp.reel :refer $ comp-typed-reel
           respo-md.comp.md :refer $ comp-md comp-md-block
@@ -668,6 +666,8 @@
           app.schema :refer $ doc-features doc-columns
           respo-ui.comp :refer $ comp-tabs comp-cirru-snippet
           respo-ui.schema :as ui-schema
+          respo.hooks :refer $ use-state
+          respo.core :refer $ defcomp defeffect <> >> div button textarea span input a body img keyed-> keyed-element keyed-component h2 pre create-element
     'app.config $ %{} 'FileEntry
       :defs $ {}
         'cdn? $ %{} 'CodeEntry
