@@ -12,7 +12,7 @@
         'add-link $ %{} 'CodeEntry
           :code $ quote $ defn add-link (title url)
             a $ {} (:inner-text title) (:class-name css/link) (:href url) (:target |_blank)
-          :schema $ quote $ Fn String String (-> respo.schema/Element)
+          :schema $ quote $ Fn String String (-> respo.schema/Element) (:features :io)
         'comp-agent-section $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-agent-section ()
             div
