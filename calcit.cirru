@@ -25,13 +25,13 @@
                 comp-step-card |03 "|结构化编辑" "|edit、tree、cursor、transaction 只改目标节点, 并发写入用 revision 保护。"
                 comp-step-card |04 "|严格验证" "|--check-only 与 calcit test 默认严格诊断, calcit fix 给出可审阅的迁移。"
               comp-terminal "|$ calcit docs agents --contract\n$ calcit query search 'Store' --source project\n$ calcit tree show app.schema/store --path ''\n$ calcit tree replace app.schema/store --path '<path>' \\\n    --input-format cirru --code 'quote <node>'\n$ calcit --check-only\n$ calcit test app.schema/store --require-match"
-          :schema $ quote $ Fn (-> respo.schema/Component)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'comp-bg $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-bg ()
             ; img $ {} (:src |https://cdn.tiye.me/logo/calcit.png)
               :style $ {} (:width |60vw) (:z-index -10) (:min-width |480px) (:position :fixed) (:opacity 0.12) (:right 0) (:top |10vh)
             div $ {} $ :class-name (str-spaced |tile style-bg)
-          :schema $ quote $ Fn (-> respo.schema/Component)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'comp-compare-section $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-compare-section ()
             div
@@ -84,7 +84,7 @@
                 div
                   {} $ :class-name $ str-spaced style-compare-cell style-compare-good
                   <> "|默认严格检查, 定义可附带测试"
-          :schema $ quote $ Fn (-> respo.schema/Component)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (reel on-control)
             let
@@ -117,7 +117,7 @@
           :schema $ quote $ Fn (reel.typed/State app.schema/Op app.schema/Store)
             Fn reel.typed/Control (-> Unit) (:features :io :state)
             -> respo.schema/Component
-            :features :state
+            :features :io :state
         'comp-deep-read $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-deep-read ()
             div
@@ -136,7 +136,7 @@
                   <> "|展开: 结构化源码与 AI Agent 完整流程"
                 comp-md-block (inline-content! |content/cirru.md)
                   {} $ :class-name |
-          :schema $ quote $ Fn (-> respo.schema/Component) (:features :state)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'comp-ecosystem $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-ecosystem ()
             div
@@ -154,7 +154,7 @@
                         {} $ :style $ {} (:margin-top 8)
                         -> links $ map-indexed $ fn (idx link)
                           keyed-component idx $ comp-link link
-          :schema $ quote $ Fn (-> respo.schema/Component)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'comp-footer $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-footer ()
             div
@@ -164,7 +164,7 @@
               <> "|Calcit · MIT"
               div ({}) (add-link |GitHub |https://github.com/calcit-lang/) (space-x 16)
                 add-link |Discussions |https://github.com/calcit-lang/calcit/discussions
-          :schema $ quote $ Fn (-> respo.schema/Component)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'comp-hero $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-hero ()
             div
@@ -217,7 +217,7 @@
                 div
                   {} $ :class-name style-install
                   <> "|cargo install calcit --locked && cargo install calcit-caps"
-          :schema $ quote $ Fn (-> respo.schema/Component)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'comp-link $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-link (link)
             match link $
@@ -230,7 +230,7 @@
                 if (not= sub-title |)
                   Some $ <> sub-title $ str-spaced css/font-fancy style-sub-title
                   , None
-          :schema $ quote $ Fn app.schema/DocLink (-> respo.schema/Component)
+          :schema $ quote $ Fn app.schema/DocLink (-> respo.schema/Component) (:features :io :state)
         'comp-nav $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-nav ()
             div
@@ -251,7 +251,7 @@
                 a $ {} (:inner-text "|开始使用") (:href |#start) (:class-name style-nav-link)
                 a $ {} (:inner-text "|生态") (:href |#ecosystem) (:class-name style-nav-link)
                 a $ {} (:inner-text |GitHub) (:href |https://github.com/calcit-lang/calcit/) (:target |_blank) (:class-name style-nav-link)
-          :schema $ quote $ Fn (-> respo.schema/Component)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'comp-pillars $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-pillars ()
             div
@@ -280,7 +280,7 @@
                 div
                   {} $ :class-name style-feature-content
                   <> "|check、test、docs check-md 与 fix 构成闭环, 文档示例也会被执行。"
-          :schema $ quote $ Fn (-> respo.schema/Component)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'comp-promotions $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-promotions ()
             div
@@ -314,7 +314,7 @@
                       :features :js-ffi
                     open-window! |https://repo.calcit-lang.org/calcit/docs/CalcitAgent.md |_blank
                     , &unit
-          :schema $ quote $ Fn (-> respo.schema/Component)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'comp-section-head $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-section-head (title lead)
             div ({})
@@ -324,7 +324,7 @@
               div
                 {} $ :class-name style-section-lead
                 <> lead
-          :schema $ quote $ Fn String String (-> respo.schema/Component)
+          :schema $ quote $ Fn String String (-> respo.schema/Component) (:features :io :state)
         'comp-snippet-demo $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-snippet-demo (cursor state)
             div
@@ -343,7 +343,7 @@
                     :tab value display
                     d! $ app.schema/Op :select-snippet cursor value
               comp-cirru-snippet $ trim $ pick-demo state
-          :schema $ quote $ Fn (List app.schema/CursorKey) Tag (-> respo.schema/Component)
+          :schema $ quote $ Fn (List app.schema/CursorKey) Tag (-> respo.schema/Component) (:features :io :state)
         'comp-start-section $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-start-section ()
             div
@@ -357,7 +357,7 @@
                   comp-step |3 "|运行或编译" "|calcit 读取 calcit.cirru 的默认入口, 按 mode 单次运行或生成 JavaScript; -w 开启监听。"
                   comp-step |4 "|结构化修改" "|用 calcit query、tree、edit 改 calcit.cirru, 再 --check-only 与 calcit test 验证。"
                 comp-terminal "|$ ls\ncalcit.cirru  deps.cirru  package.json\n\n$ caps --ci\n$ calcit --check-only\n✓ Check passed\n\n$ calcit          # run :entries.default once\n$ calcit js       # emit ES Modules to js-out/\n$ calcit -w       # watch and hot reload"
-          :schema $ quote $ Fn (-> respo.schema/Component)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'comp-step $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-step (idx title text)
             div
@@ -373,7 +373,7 @@
                 div
                   {} $ :class-name style-feature-content
                   <> text
-          :schema $ quote $ Fn String String String (-> respo.schema/Component)
+          :schema $ quote $ Fn String String String (-> respo.schema/Component) (:features :io :state)
         'comp-step-card $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-step-card (idx title text)
             div
@@ -387,11 +387,11 @@
               div
                 {} $ :class-name style-feature-content
                 <> text
-          :schema $ quote $ Fn String String String (-> respo.schema/Component)
+          :schema $ quote $ Fn String String String (-> respo.schema/Component) (:features :io :state)
         'comp-terminal $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-terminal (text)
             pre $ {} (:class-name style-terminal) (:inner-text text)
-          :schema $ quote $ Fn String (-> respo.schema/Component)
+          :schema $ quote $ Fn String (-> respo.schema/Component) (:features :io :state)
         'comp-types-section $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-types-section ()
             div
@@ -404,7 +404,7 @@
                   space-y 12
                   comp-terminal "|$ calcit --check-only\n[W_FN_ARG_TYPE_MISMATCH] Function `app.main/add-one`\n  arg 1 expects type `:number`, but got `:string`\n  Expression: `app.main/add-one |hello`\n  @app.main/main! @3.1"
                 div ({}) (comp-step |A "|名义 Struct / Enum" "|领域数据有明确字段与变体, match 做穷尽检查。") (comp-step |B "|Option / Result" "|缺失与失败留在容器里, 用方法组合, 不靠 nil 传播。") (comp-step |C "|Dynamic 只在边界" "|JS FFI 与外部数据显式声明为开放值, 用解码器验证后再使用。") (comp-step |D "|诊断带证据" "|错误码、期望类型、实际类型和 AST 路径都在输出里, Agent 按证据修复。")
-          :schema $ quote $ Fn (-> respo.schema/Component)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'comp-visual $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-visual ()
             div ({})
@@ -413,7 +413,7 @@
                 {} $ :style $ {} (:display :flex)
                 img $ {} (:class-name style-editor-img)
                   :src |https://cos-sh.tiye.me/cos-up/00c992c3061ed59d8c7d533b7a31433b-calcit-editor.png
-          :schema $ quote $ Fn (-> respo.schema/Component)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'demo-component $ %{} 'CodeEntry
           :code $ quote $ def demo-component (inline-content! |content/demo/comp.cirru)
           :schema $ quote String
