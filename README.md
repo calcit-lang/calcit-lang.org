@@ -1,6 +1,6 @@
 ## Calcit 官网
 
-在线阅读源码（`calcit.cirru`）：<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/calcit-lang.org" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>
+在线阅读源码（`calcit.cirru`）：<a href="https://viewer.calcit-lang.org/?repo=calcit-lang/calcit-lang.org" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>
 
 本项目使用 Calcit / `@calcit/procs` 0.78.0、Reel 0.11.32、Respo 0.20.24、UI 0.16.26、Markdown 0.9.27 和 JS FFI 0.2.55。升级后重新严格安装、编译前端并刷新页面。
 
@@ -47,7 +47,7 @@ Respo 的派发槽直接绑定具名 `Op`（`dispatch-op!`），Reel 面板和�
 
 ### 使用者影响与开发
 
-工具链配对正式 **Calcit / @calcit/procs 0.78.0**、Caps 0.2.1、Node 24 和 Yarn 4.18.0。升级后重装依赖、重新生成 JS、重启开发服务并刷新页面。正文安装版本、Schema 驱动静态 Cirru EDN 示例与单文件 Snapshot 脚本说明均对应 0.78.0；类型错误示例使用实际的 `fn-type $ Fn Number (-> Number)`。
+工具链配对正式 **Calcit / @calcit/procs 0.78.0**、Caps 0.2.1、Node 24 和 Yarn 4.18.0。升级后重装依赖、重新生成 JS、重启开发服务并刷新页面。正文安装版本、Schema 驱动静态 Cirru EDN 示例与单文件 Snapshot 脚本说明均对应 0.78.0；类型错误示例使用定义 `:schema`（`Fn Number (-> Number)`），闭包类型标注优先双向推导，必要时使用 `(the (Fn ...) $ fn ...)` 或 `(the Async $ fn () ...)`。
 
 正文使用 Markdown 模块的默认渲染：Cirru 代码仍高亮，bash 命令按原文展示，尖括号占位符不再被旧自定义高亮器当成 HTML。链接、副标题、四个 snippet 标签、Store/Op、状态树和热更新 HUD 保留。无副标题或生产环境无开发面板时不增加占位 DOM。
 

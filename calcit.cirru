@@ -186,21 +186,11 @@
                   button $ {} (:inner-text "|Agents 指南")
                     :class-name $ str-spaced css/button style-promo-button style-main-button
                     :on-click $ fn (e d!)
-                      fn-type $ Fn respo.schema/RespoEvent
-                        Fn app.schema/Op (-> Unit) (:features :io :state)
-                        -> Unit
-                        :features :js-ffi
                       open-window! |https://repo.calcit-lang.org/calcit/docs/CalcitAgent.md |_blank
                       , &unit
                   button $ {} (:inner-text |Guidebook)
                     :class-name $ str-spaced css/button style-promo-button
-                    :on-click $ fn (e d!)
-                      fn-type $ Fn respo.schema/RespoEvent
-                        Fn app.schema/Op (-> Unit) (:features :io :state)
-                        -> Unit
-                        :features :js-ffi
-                      open-window! |https://repo.calcit-lang.org/guidebook/ |_blank
-                      , &unit
+                    :on-click $ fn (e d!) (open-window! |https://repo.calcit-lang.org/guidebook/ |_blank) &unit
                   a $ {} (:inner-text "|GitHub →") (:href |https://github.com/calcit-lang/calcit/) (:target |_blank) (:class-name style-nav-link)
                 space-y 24
                 div
@@ -298,20 +288,10 @@
                 add-link "|Play snippets" |https://repo.calcit-lang.org/calcit-wasm-play/
                 button $ {} (:inner-text |Guidebook)
                   :class-name $ str-spaced css/button style-promo-button
-                  :on-click $ fn (e d!)
-                    fn-type $ Fn respo.schema/RespoEvent
-                      Fn app.schema/Op (-> Unit) (:features :io :state)
-                      -> Unit
-                      :features :js-ffi
-                    open-window! |https://repo.calcit-lang.org/guidebook/ |_blank
-                    , &unit
+                  :on-click $ fn (e d!) (open-window! |https://repo.calcit-lang.org/guidebook/ |_blank) &unit
                 button $ {} (:inner-text "|Agents Guide")
                   :class-name $ str-spaced css/button style-promo-button style-main-button
                   :on-click $ fn (e d!)
-                    fn-type $ Fn respo.schema/RespoEvent
-                      Fn app.schema/Op (-> Unit) (:features :io :state)
-                      -> Unit
-                      :features :js-ffi
                     open-window! |https://repo.calcit-lang.org/calcit/docs/CalcitAgent.md |_blank
                     , &unit
           :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
@@ -335,13 +315,14 @@
                   {} (:margin-top 20) (:padding "|0 8px") (:min-width 160)
                   Map Tag respo-ui.schema/InlineStyleValue
                 [] (ui-schema/TabRoute :tab :match "|Pattern matching") (ui-schema/TabRoute :tab :component |Component) (ui-schema/TabRoute :tab :persistent-data "|Persistent data") (ui-schema/TabRoute :tab :pipeline "|Pipeline macro")
-                fn (info d!)
-                  fn-type $ Fn (ui-schema/TabRoute Tag)
+                the
+                  Fn (ui-schema/TabRoute Tag)
                     Fn app.schema/Op $ -> Unit
                     -> Unit
-                  match info $
-                    :tab value display
-                    d! $ app.schema/Op :select-snippet cursor value
+                  fn (info d!)
+                    match info $
+                      :tab value display
+                      d! $ app.schema/Op :select-snippet cursor value
               comp-cirru-snippet $ trim $ pick-demo state
           :schema $ quote $ Fn (List app.schema/CursorKey) Tag (-> respo.schema/Component) (:features :io :state)
         'comp-start-section $ %{} 'CodeEntry
@@ -400,7 +381,7 @@
               div
                 {} $ :class-name style-two-col
                 div ({})
-                  comp-terminal "|defn add-one (n)\n  fn-type $ Fn Number (-> Number)\n  + n 1\n\ndefn main! ()\n  println $ add-one |hello"
+                  comp-terminal "|; :schema Fn Number (-> Number)\ndefn add-one (n)\n  + n 1\n\ndefn main! ()\n  println $ add-one |hello"
                   space-y 12
                   comp-terminal "|$ calcit --check-only\n[W_FN_ARG_TYPE_MISMATCH] Function `app.main/add-one`\n  arg 1 expects type `:number`, but got `:string`\n  Expression: `app.main/add-one |hello`\n  @app.main/main! @3.1"
                 div ({}) (comp-step |A "|名义 Struct / Enum" "|领域数据有明确字段与变体, match 做穷尽检查。") (comp-step |B "|Option / Result" "|缺失与失败留在容器里, 用方法组合, 不靠 nil 传播。") (comp-step |C "|Dynamic 只在边界" "|JS FFI 与外部数据显式声明为开放值, 用解码器验证后再使用。") (comp-step |D "|诊断带证据" "|错误码、期望类型、实际类型和 AST 路径都在输出里, Agent 按证据修复。")

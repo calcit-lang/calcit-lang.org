@@ -156,7 +156,7 @@ list->
 
 ### 5. Styling (`defstyle` & Inline Maps)
 
-Use `defstyle` (from `respo.css`) for static CSS classes and `fn-type` for typed style helpers:
+Use `defstyle` (from `respo.css`) for static CSS classes and definition `:schema` (via `calcit edit schema`) for typed style helpers:
 
 ```cirru.no-check
 ns app.style
@@ -172,8 +172,8 @@ defstyle style-button $ {}
 ```
 
 ```cirru.no-check
+; :schema Fn Tag (-> (Map Tag String))
 defn style-for-state (state)
-  fn-type $ Fn Tag (-> (Map Tag String))
   if (= state :active)
     {} (:color |#3388ff)
     {} (:color |#666666)
@@ -207,7 +207,7 @@ calcit config set-type-slot --entry test :dispatch-op app.test-schema/TestOp
 calcit config type-slots
 ```
 
-`d!` accepts a single `Op` value (local state updates use `app.schema/Op :states cursor state` or `:: :states cursor state`). When passing an inline callback into a typed option field (such as `:on-change`), wrap it with `dispatch-fn` so the macro attaches `fn-type` with the entry's bound `Op`:
+`d!` accepts a single `Op` value (local state updates use `app.schema/Op :states cursor state` or `:: :states cursor state`). When passing an inline callback into a typed option field (such as `:on-change`), bidirectional inference derives the callback type automatically when concrete; for generic callbacks or explicit boundaries, wrap with `(the (Fn ...) $ fn ...)` (or `(the Async $ fn () ...)` for async closures), or use `dispatch-fn` for Respo dispatch handlers:
 
 ```cirru.no-check
 dispatch-fn (value d!)
@@ -236,6 +236,6 @@ defeffect focus-effect (active?)
 ## Key Rules for Agents
 
 1. **Never hand-edit `calcit.cirru`** — use `calcit tree` / `calcit edit` / `calcit edit apply`.
-2. **Use `fn-type` (never deprecated `hint-fn`)** for function type annotations.
+2. **Use definition `:schema`, bidirectional inference, or `(the (Fn ...) $ fn ...)` / `(the Async $ fn () ...)`** for function type annotations (never deprecated `fn-type` or `hint-fn`).
 3. **Never widen `Dynamic` or add `unsafe-coerce`** to silence type errors; fix the type boundary instead.
 4. **Verify after every change**: run `calcit --check-only --all-defs --include-tests`, `calcit fix --workflow strict --verify`, and `calcit js --check-only` (plus project tests).
