@@ -185,12 +185,12 @@
                     :style $ {} (:gap |12px) (:flex-wrap :wrap)
                   button $ {} (:inner-text "|Agents 指南")
                     :class-name $ str-spaced css/button style-promo-button style-main-button
-                    :on-click $ fn (e d!)
+                    :on-click $ the respo.schema/EventHandler $ fn (e d!)
                       open-window! |https://repo.calcit-lang.org/calcit/docs/CalcitAgent.md |_blank
                       , &unit
                   button $ {} (:inner-text |Guidebook)
                     :class-name $ str-spaced css/button style-promo-button
-                    :on-click $ fn (e d!) (open-window! |https://repo.calcit-lang.org/guidebook/ |_blank) &unit
+                    :on-click $ the respo.schema/EventHandler $ fn (e d!) (open-window! |https://repo.calcit-lang.org/guidebook/ |_blank) &unit
                   a $ {} (:inner-text "|GitHub →") (:href |https://github.com/calcit-lang/calcit/) (:target |_blank) (:class-name style-nav-link)
                 space-y 24
                 div
@@ -288,10 +288,10 @@
                 add-link "|Play snippets" |https://repo.calcit-lang.org/calcit-wasm-play/
                 button $ {} (:inner-text |Guidebook)
                   :class-name $ str-spaced css/button style-promo-button
-                  :on-click $ fn (e d!) (open-window! |https://repo.calcit-lang.org/guidebook/ |_blank) &unit
+                  :on-click $ the respo.schema/EventHandler $ fn (e d!) (open-window! |https://repo.calcit-lang.org/guidebook/ |_blank) &unit
                 button $ {} (:inner-text "|Agents Guide")
                   :class-name $ str-spaced css/button style-promo-button style-main-button
-                  :on-click $ fn (e d!)
+                  :on-click $ the respo.schema/EventHandler $ fn (e d!)
                     open-window! |https://repo.calcit-lang.org/calcit/docs/CalcitAgent.md |_blank
                     , &unit
           :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
